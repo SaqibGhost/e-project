@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Games – Fun Zone</title>
+
+
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="nv+footer.css">
+    <link rel="icon" type="image/x-icon" href="logo.jpg" />
+    <style>
+        /* ================= ROOT & THEME ================= */
+        :root {
+            --bg-dark: #070607;
+            --bg-darker: #0b0a0b;
+            --muted: #a8a0a0;
+            --gold: #d9b36e;
+            --gold-light: #f0d78b;
+            --transition: 0.35s cubic-bezier(.2, .9, .2, 1);
+        }
+
+        body {
+            font-family: "Inter", system-ui;
+            background: var(--bg-dark);
+            color: #e8e5e0;
+            line-height: 1.45;
+            transition: var(--transition);
+        }
+
+        /* LIGHT THEME */
+        body.light-theme {
+            background: #faf3e9;
+            color: #222;
+        }
+
+        /* ================= THEME TOGGLE BUTTON ================= */
+        .theme-toggle {
+            padding: 8px 12px;
+            border-radius: 10px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--gold);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-3px);
+        }
+
+        /* ================= BOOK NOW BUTTON ================= */
+        #bookBtn,
+        #mobileBook {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 18px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.4px;
+            color: #0b0a0b;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            border: none;
+            cursor: pointer;
+            overflow: hidden;
+            text-decoration: none;
+            transition: all 0.35s ease;
+            box-shadow: 0 12px 30px rgba(217, 179, 110, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        }
+
+        #bookBtn::before,
+        #mobileBook::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 120%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+            transition: 0.6s;
+        }
+
+        #bookBtn:hover,
+        #mobileBook:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 18px 45px rgba(217, 179, 110, 0.35), 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        #bookBtn:hover::before,
+        #mobileBook:hover::before {
+            left: 120%;
+        }
+
+        #bookBtn:active,
+        #mobileBook:active {
+            transform: scale(0.96);
+        }
+
+        body.light-theme #bookBtn,
+        body.light-theme #mobileBook {
+            color: #2b1b00;
+            background: linear-gradient(135deg, #cfa23a, #f3d27a);
+            box-shadow: 0 10px 28px rgba(184, 134, 11, 0.35);
+        }
+
+
+        /* ================= FAQ SECTION ================= */
+        .faq-section {
+            padding: 6rem 1rem;
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top, #1f1d20, #0e0d10);
+            color: #f8f5f2;
+        }
+
+        body.light-theme .faq-section {
+            background: linear-gradient(180deg, #fffaf2, #f3ede3);
+        }
+
+        /* Titles */
+        .faq-title {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .faq-subtitle {
+            color: var(--muted);
+            font-size: 1.1rem;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        /* Accordion Cards */
+        .accordion-item {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            transition: all 0.35s ease;
+        }
+
+        .accordion-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        body.light-theme .accordion-item {
+            background: #fff;
+            border: 1px solid #ece6da;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Accordion Button (Question) */
+        .faq-btn {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.3rem 1.5rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #f8f5f2;
+            background: transparent !important;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding-right: 3.5rem;
+            border-radius: 12px;
+        }
+
+        .faq-btn:hover {
+            background: rgba(217, 179, 110, 0.1);
+            color: var(--gold-light);
+        }
+
+        body.light-theme .faq-btn {
+            color: #222;
+        }
+
+        body.light-theme .faq-btn:hover {
+            background: #f3e0b0;
+            color: #b77b1a;
+        }
+
+        /* FAQ Accordion Icon */
+        .faq-icon {
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.3rem;
+            color: var(--gold);
+            transition: transform 0.35s ease, color 0.3s ease;
+        }
+
+        /* Default: plus sign */
+        .faq-icon::before {
+            content: "+";
+            display: inline-block;
+            font-weight: bold;
+            transition: transform 0.35s ease, opacity 0.35s ease;
+        }
+
+        /* When accordion is expanded: change to minus sign */
+        .accordion-button:not(.collapsed) .faq-icon::before {
+            content: "–";
+        }
+
+        /* Optional: subtle scale effect on expand */
+        .accordion-button:not(.collapsed) .faq-icon {
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        /* Accordion Body (Answer) */
+        .accordion-body {
+            font-size: 1rem;
+            line-height: 1.6;
+            background: #1c1b1d;
+            color: #e8e5e0;
+            border-top: 1px solid #333;
+            padding: 1.3rem 1.5rem;
+            border-radius: 0 0 12px 12px;
+            transition: all 0.3s ease;
+        }
+
+        body.light-theme .accordion-body {
+            color: #444;
+            background: #fefaf5;
+            border-top: 1px solid #ece6da;
+        }
+
+
+
+        /* Accordion Icon: Plus to Minus */
+        .faq-icon::before {
+            content: "+";
+            display: inline-block;
+            font-weight: bold;
+            transition: transform 0.35s ease, opacity 0.35s ease;
+        }
+
+        .accordion-button:not(.collapsed) .faq-icon::before {
+            content: "–";
+        }
+
+
+        .accordion-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(217, 179, 110, 0.25);
+        }
+
+
+        .accordion-body+.accordion-body {
+            border-top: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+
+        .faq-icon::before,
+        .faq-icon::after {
+            transition: transform 0.35s ease, opacity 0.35s ease;
+        }
+
+        .accordion-button:not(.collapsed) .faq-icon {
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        /* Smooth FAQ animation (no lag) */
+        .accordion-collapse {
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .accordion-collapse.collapse:not(.show) {
+            opacity: 0;
+            transform: translateY(-6px);
+        }
+
+        .accordion-collapse.collapse.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .faq-icon {
+            transition: transform 0.25s ease;
+        }
+
+        .accordion-button:not(.collapsed) .faq-icon {
+            transform: translateY(-50%) rotate(180deg);
+        }
+
+        @media (max-width: 768px) {
+            .accordion-item {
+                backdrop-filter: none;
+            }
+        }
+        /* ===== REMOVE UNDERLINE FROM FOOTER LINKS ===== */
+.premium-footer a {
+    text-decoration: none !important;
+}
+
+.premium-footer a:hover {
+    text-decoration: none !important;
+}
+.nav-links a:hover,
+.mobile-menu a:hover,
+.premium-footer a:hover {
+    color: var(--gold);
+}
+/* ===== REMOVE UNDERLINE FROM NAVBAR LINKS ===== */
+.nav-links a,
+.mobile-menu a {
+    text-decoration: none !important;
+}
+
+.nav-links a:hover,
+.mobile-menu a:hover {
+    text-decoration: none !important;
+}
+/* ===== NAVBAR ===== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1.5rem;
+    background: var(--bg-darker);
+    position: relative;
+    z-index: 999;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.nav-left .brand {
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.nav-links a,
+.nav-links .btn-primary,
+.nav-links .theme-toggle {
+    white-space: nowrap;
+}
+
+/* MOBILE MENU */
+.nav-toggle {
+    display: none;
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+    color: var(--gold);
+    cursor: pointer;
+}
+
+.mobile-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 250px;
+    background: var(--bg-dark);
+    flex-direction: column;
+    padding: 1rem;
+    gap: 1rem;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Links inside mobile menu */
+.mobile-menu a,
+#mobileBook {
+    color: #e8e5e0;
+    padding: 0.5rem 0;
+    transition: color 0.3s ease;
+}
+
+.mobile-menu a:hover,
+#mobileBook:hover {
+    color: var(--gold);
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .nav-links {
+        display: none; /* hide normal links */
+    }
+
+    .nav-toggle {
+        display: block; /* show hamburger */
+    }
+}
+@media (max-width: 768px) {
+  .premium-footer .footer-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 2rem; /* spacing between columns */
+  }
+
+  .premium-footer .footer-col {
+    width: 100%;
+  }
+
+  .premium-footer .social-icons {
+    justify-content: center; /* center social icons */
+  }
+
+  .premium-footer .footer-bottom {
+    text-align: center;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .premium-footer .footer-bottom h4 {
+    margin: 0;
+  }
+}
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <header class="navbar" role="banner">
+        <div class="nav-left">
+            <img src="logo.jpg" alt="Fun Zone logo" class="logo" />
+            <div>
+                <div class="brand">Fun Zone</div>
+                <div class="hint" style="font-size:0.82rem;color:var(--muted)">Games • Getaways • Family Fun</div>
+            </div>
+        </div>
+
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="games.html">Games</a>
+            <a href="gallery1.html">Gallery</a>
+            <a href="FAQS.html">FAQS</a>
+              <a href="aboutus.html">About Us</a>
+            <a href="contact.html">Contact</a>
+            <a href="inhertity.html">Getaways</a>
+
+            <button class="theme-toggle" id="themeToggle">🌙</button>
+
+            <a href="booknow.html" class="btn-primary" id="bookBtn">Book Now</a>
+
+        </nav>
+    <button class="nav-toggle btn-ghost" id="navToggle" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+
+     <div id="mobileMenu" class="mobile-menu" aria-hidden="true">
+      <a href="index.html">Home</a>
+      <a href="games.html">Games</a>
+      <a href="contact.html">Contact</a>
+      <a href="inhertity.html">Getaways</a>
+      <a href="booknow.html" id="mobileBook">Book Now</a>
+    </div>
+    </header>
+
+    <section class="faq-section py-5">
+        <div class="container">
+            <h2 class="faq-title text-center mb-4">Frequently Asked Questions</h2>
+            <p class="faq-subtitle text-center mb-5">
+                Get answers to all your questions about our games, activities, and curated picnic experiences.
+            </p>
+
+            <div class="accordion" id="faqAccordion">
+
+                <!-- FAQ 1 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faqHeading1">
+                        <button class="accordion-button collapsed faq-btn" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq1" aria-expanded="false" aria-controls="faq1">
+                            Which indoor games are available? <span class="faq-icon"></span>
+                        </button>
+                    </h2>
+                    <div id="faq1" class="accordion-collapse collapse" aria-labelledby="faqHeading1"
+                        data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            We offer classic board games like Ludo, Chess, Puzzle Challenges, and fun group activities
+                            suitable for all ages.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faqHeading2">
+                        <button class="accordion-button collapsed faq-btn" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+                            Which outdoor activities can we enjoy? <span class="faq-icon"></span>
+                        </button>
+                    </h2>
+                    <div id="faq2" class="accordion-collapse collapse" aria-labelledby="faqHeading2"
+                        data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Our outdoor games include Badminton, Relay Races, Mini Football, Tug-of-War, and fun
+                            team-building challenges.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faqHeading3">
+                        <button class="accordion-button collapsed faq-btn" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
+                            How do I book a picnic or game day? <span class="faq-icon"></span>
+                        </button>
+                    </h2>
+                    <div id="faq3" class="accordion-collapse collapse" aria-labelledby="faqHeading3"
+                        data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Use our online booking form or contact us via phone/email. We customize your experience for
+                            your group.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faqHeading4">
+                        <button class="accordion-button collapsed faq-btn" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">
+                            Can we mix indoor and outdoor games in one package? <span class="faq-icon"></span>
+                        </button>
+                    </h2>
+                    <div id="faq4" class="accordion-collapse collapse" aria-labelledby="faqHeading4"
+                        data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Yes! Our flexible packages allow you to enjoy both indoor and outdoor games, along with
+                            breaks and snacks for a full fun day.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faqHeading5">
+                        <button class="accordion-button collapsed faq-btn" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">
+                            Are the games suitable for all ages? <span class="faq-icon"></span>
+                        </button>
+                    </h2>
+                    <div id="faq5" class="accordion-collapse collapse" aria-labelledby="faqHeading5"
+                        data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            All our games are designed for kids, teens, and adults. Safety and fun are our priorities.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 6 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faqHeading6">
+                        <button class="accordion-button collapsed faq-btn" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq6" aria-expanded="false" aria-controls="faq6">
+                            Do you provide all the game equipment? <span class="faq-icon"></span>
+                        </button>
+                    </h2>
+                    <div id="faq6" class="accordion-collapse collapse" aria-labelledby="faqHeading6"
+                        data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Yes! Board games, sports equipment, and picnic essentials are included in every package.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 7 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faqHeading7">
+                        <button class="accordion-button collapsed faq-btn" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq7" aria-expanded="false" aria-controls="faq7">
+                            Can we book a private family picnic or birthday party? <span class="faq-icon"></span>
+                        </button>
+                    </h2>
+                    <div id="faq7" class="accordion-collapse collapse" aria-labelledby="faqHeading7"
+                        data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Absolutely! We offer customizable packages for birthdays, anniversaries, or private group
+                            events.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 8 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faqHeading8">
+                        <button class="accordion-button collapsed faq-btn" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq8" aria-expanded="false" aria-controls="faq8">
+                            Is food and drink included in the packages? <span class="faq-icon"></span>
+                        </button>
+                    </h2>
+                    <div id="faq8" class="accordion-collapse collapse" aria-labelledby="faqHeading8"
+                        data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Yes! Snacks, beverages, and light meals are provided depending on the selected package.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 9 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faqHeading9">
+                        <button class="accordion-button collapsed faq-btn" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq9" aria-expanded="false" aria-controls="faq9">
+                            Can we bring our own games or sports equipment? <span class="faq-icon"></span>
+                        </button>
+                    </h2>
+                    <div id="faq9" class="accordion-collapse collapse" aria-labelledby="faqHeading9"
+                        data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Yes, you can! Let us know in advance so we can accommodate your requests safely.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 10 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faqHeading10">
+                        <button class="accordion-button collapsed faq-btn" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq10" aria-expanded="false" aria-controls="faq10">
+                            Are the outdoor areas safe for kids and elderly? <span class="faq-icon"></span>
+                        </button>
+                    </h2>
+                    <div id="faq10" class="accordion-collapse collapse" aria-labelledby="faqHeading10"
+                        data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Yes, all venues are fully supervised and maintained for a safe and enjoyable experience.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 11 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faqHeading11">
+                        <button class="accordion-button collapsed faq-btn" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq11" aria-expanded="false" aria-controls="faq11">
+                            Do you offer group discounts for schools or corporates? <span class="faq-icon"></span>
+                        </button>
+                    </h2>
+                    <div id="faq11" class="accordion-collapse collapse" aria-labelledby="faqHeading11"
+                        data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Yes, special rates are available for schools, corporate teams, and large families. Contact
+                            us for details.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 12 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faqHeading12">
+                        <button class="accordion-button collapsed faq-btn" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq12" aria-expanded="false" aria-controls="faq12">
+                            What is the cancellation or reschedule policy? <span class="faq-icon"></span>
+                        </button>
+                    </h2>
+                    <div id="faq12" class="accordion-collapse collapse" aria-labelledby="faqHeading12"
+                        data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Cancellations 48 hours prior to booking receive a full refund. Later cancellations may incur
+                            a partial charge.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 13 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faqHeading13">
+                        <button class="accordion-button collapsed faq-btn" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq13" aria-expanded="false" aria-controls="faq13">
+                            Are pets allowed at the venues? <span class="faq-icon"></span>
+                        </button>
+                    </h2>
+                    <div id="faq13" class="accordion-collapse collapse" aria-labelledby="faqHeading13"
+                        data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            To maintain safety and hygiene, pets are not allowed.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 14 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faqHeading14">
+                        <button class="accordion-button collapsed faq-btn" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq14" aria-expanded="false" aria-controls="faq14">
+                            Do you provide first aid or emergency support? <span class="faq-icon"></span>
+                        </button>
+                    </h2>
+                    <div id="faq14" class="accordion-collapse collapse" aria-labelledby="faqHeading14"
+                        data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Yes! Trained staff and first aid kits are available at all locations.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 15 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faqHeading15">
+                        <button class="accordion-button collapsed faq-btn" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq15" aria-expanded="false" aria-controls="faq15">
+                            How long is a typical game or picnic session? <span class="faq-icon"></span>
+                        </button>
+                    </h2>
+                    <div id="faq15" class="accordion-collapse collapse" aria-labelledby="faqHeading15"
+                        data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Sessions usually last 3–5 hours, depending on the package you select.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 16 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faqHeading16">
+                        <button class="accordion-button collapsed faq-btn" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq16" aria-expanded="false" aria-controls="faq16">
+                            Can we extend our game day or picnic duration? <span class="faq-icon"></span>
+                        </button>
+                    </h2>
+                    <div id="faq16" class="accordion-collapse collapse" aria-labelledby="faqHeading16"
+                        data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Yes, additional hours can be booked in advance based on availability.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 17 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faqHeading17">
+                        <button class="accordion-button collapsed faq-btn" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq17" aria-expanded="false" aria-controls="faq17">
+                            Do you organize team-building activities? <span class="faq-icon"></span>
+                        </button>
+                    </h2>
+                    <div id="faq17" class="accordion-collapse collapse" aria-labelledby="faqHeading17"
+                        data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Yes! Outdoor games and indoor challenges are perfect for group bonding and team-building.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 18 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faqHeading18">
+                        <button class="accordion-button collapsed faq-btn" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq18" aria-expanded="false" aria-controls="faq18">
+                            Are there restroom and changing facilities at the venues? <span class="faq-icon"></span>
+                        </button>
+                    </h2>
+                    <div id="faq18" class="accordion-collapse collapse" aria-labelledby="faqHeading18"
+                        data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Yes, all venues are equipped with clean restrooms and changing areas for guests.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Bootstrap JS for Accordion -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- FOOTER -->
+       <footer class="premium-footer">
+    <div class="footer-grid">
+
+        <!-- BRAND + IMAGE + SOCIAL -->
+        <div class="footer-col">
+            <img src="logo.jpg" alt="Fun Zone Logo" class="footer-logo">
+
+            <h3>Fun Zone</h3>
+            <p>Luxury games & curated weekend trips crafted for families.</p>
+
+            <div class="social-icons">
+                <a href="https://www.facebook.com/" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                <a href="https://www.instagram.com/reels/" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                <a href="https://www.youtube.com/" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                <a href="https://x.com/" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="games.html">Games</a>
+            <a href="contact.html">Contact</a>
+            <a href="inhertity.html">Getaways</a>
+        </div>
+
+        <div class="footer-col">
+            <h3>Popular Games</h3>
+            <a href="ludodetail.html">Ludo</a>
+            <a href="badmintdetail.html">Badminton</a>
+            <a href="puzel.html">Puzzle</a>
+        </div>
+
+        <div class="footer-col">
+            <h3>Contact</h3>
+            <p>Email: info@funzone.pk</p>
+            <p>Phone: 0314-2442894</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © <span id="year"></span>  <h4 >Fun Zone 😎 </h4>
+    </div>
+</footer>
+    <script>
+        const themeToggle = document.getElementById("themeToggle");
+        const navToggle = document.getElementById("navToggle");
+        const mobileMenu = document.getElementById("mobileMenu");
+
+        /* THEME TOGGLE */
+        const savedTheme = localStorage.getItem("theme");
+        if (savedTheme === "light") {
+            document.body.classList.add("light-theme");
+            themeToggle.textContent = "🌚";
+        }
+
+        themeToggle.addEventListener("click", () => {
+            document.body.classList.toggle("light-theme");
+            const isLight = document.body.classList.contains("light-theme");
+            localStorage.setItem("theme", isLight ? "light" : "dark");
+            themeToggle.textContent = isLight ? "🌚" : "🌙";
+        });
+
+        /* MOBILE MENU */
+        navToggle.addEventListener("click", () => {
+            mobileMenu.style.display =
+                mobileMenu.style.display === "block" ? "none" : "block";
+        });
+        /* MOBILE MENU TOGGLE */
+navToggle.addEventListener("click", () => {
+    const isVisible = mobileMenu.style.display === "flex";
+    mobileMenu.style.display = isVisible ? "none" : "flex";
+});
+
+    </script>
+
+
+
+
+</body>
+
+</html>

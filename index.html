@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Fun Zone – Games & Getaways</title>
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="nv+footer.css">
+       <link rel="icon" type="image/x-icon" href="logo.jpg" />
+    <style>
+   /* ---------------------------
+   LUXURY GOLD + BLACK THEME
+   Single-file styles (modern, smooth)
+--------------------------- */
+:root {
+    --bg-900: #070607;
+    --bg-800: #0b0a0b;
+    --panel: rgba(255, 255, 255, 0.03);
+    --muted: #a8a0a0;
+    --gold: #d9b36e;
+    --gold-2: #f0d78b;
+    --glass: rgba(255, 255, 255, 0.04);
+    --glass-strong: rgba(255, 255, 255, 0.06);
+    --accent: linear-gradient(90deg, rgba(217, 179, 110, 0.12), rgba(240, 215, 139, 0.06));
+    --radius: 14px;
+    --transition: 320ms cubic-bezier(.2, .9, .2, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: radial-gradient(1200px 600px at 5% 10%, rgba(217, 179, 110, 0.035), transparent 6%),
+                radial-gradient(900px 400px at 95% 90%, rgba(240, 215, 139, 0.02), transparent 8%),
+                var(--bg-900);
+    color: #e8e5e0;
+    line-height: 1.45;
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* HERO */
+.hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    margin: 22px 12px;
+    height: 78vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.hero .bg-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(42%) contrast(110%);
+    z-index: 1;
+    transform: scale(1.05);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(60% 40% at 10% 15%, rgba(217, 179, 110, 0.05), transparent 10%),
+                linear-gradient(180deg, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.45));
+    z-index: 2;
+}
+
+.hero-body {
+    position: relative;
+    z-index: 6;
+    max-width: 1100px;
+    padding: 48px;
+    display: grid;
+    gap: 18px;
+    place-items: center;
+    text-align: center;
+    color: #fff;
+}
+
+.hero h1 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(1.8rem, 4vw, 3.6rem);
+    line-height: 1.02;
+    margin-bottom: 6px;
+    text-shadow: 0 12px 42px rgba(0, 0, 0, 0.7);
+}
+
+.hero p {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 1.05rem;
+    max-width: 820px;
+}
+
+.hero-search {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.35);
+    padding: 12px;
+    border-radius: var(--radius);
+    border: 1px solid rgba(217, 179, 110, 0.25);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), inset 0 0 8px rgba(217, 179, 110, 0.15);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.hero-search input,
+.hero-search select {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(217, 179, 110, 0.3);
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: #fff;
+    font-weight: 600;
+    min-width: 200px;
+    flex: 1 1 auto;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.hero-search input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.hero-search input:focus,
+.hero-search select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 8px rgba(217, 179, 110, 0.6);
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.hero-search select {
+    color: #fff;
+    opacity: 0.95;
+}
+
+.hero-search .go {
+    padding: 12px 20px;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--gold), var(--gold-2));
+    color: #0b0a0b;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.35s ease;
+    box-shadow: 0 6px 18px rgba(217, 179, 110, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.hero-search .go::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 120%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+    transition: 0.6s;
+}
+
+.hero-search .go:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 12px 30px rgba(217, 179, 110, 0.45), 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.hero-search .go:hover::before {
+    left: 120%;
+}
+
+.hero-search .go:active {
+    transform: scale(0.97);
+}
+
+
+/* RESPONSIVE */
+@media (max-width:920px) {
+    .nav-links {
+        display: none;
+    }
+
+    .nav-toggle {
+        display: inline-flex;
+    }
+
+    .hero {
+        height: 64vh;
+    }
+
+    .hero-body {
+        padding: 22px;
+    }
+}
+
+@media (max-width:680px) {
+    .hero {
+        height: 58vh;
+    }
+
+    .logo {
+        width: 52px;
+        height: 52px;
+    }
+
+    .brand {
+        font-size: 1.2rem;
+    }
+
+    main.container {
+        padding: 0 12px;
+    }
+
+    .hero-search {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .hero-search input,
+    .hero-search select,
+    .hero-search .go {
+        width: 100%;
+    }
+}
+
+/* THEME TOGGLE */
+.theme-toggle {
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: var(--gold);
+    cursor: pointer;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.theme-toggle:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(217, 179, 110, 0.08);
+}
+
+/* LIGHT THEME – Modern Premium */
+.light-theme {
+    /* Backgrounds */
+    --bg-900: #ffffff;          /* main background */
+    --bg-800: #f7f8fa;          /* sections */
+    --panel: rgba(0, 0, 0, 0.05);
+
+    /* Text */
+    --text-main: #1f2933;
+    --muted: #6b7280;
+
+    /* Accent (Luxury Gold) */
+    --gold: #c9a227;
+    --gold-2: #e6c55a;
+
+    color: var(--text-main);
+}
+
+/* Page background */
+.light-theme body {
+    background: linear-gradient(180deg, #ffffff, #f3f4f6) !important;
+}
+
+/* =========================
+   PREMIUM CARD BASE
+========================= */
+.category-card,
+.game-card {
+    background: linear-gradient(
+        160deg,
+        rgba(255,255,255,0.08),
+        rgba(255,255,255,0.02)
+    );
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 24px;
+    border: 1px solid rgba(217,179,110,0.25);
+    box-shadow:
+        0 25px 60px rgba(0,0,0,0.65),
+        inset 0 0 0 rgba(255,255,255,0.2);
+    position: relative;
+    overflow: hidden;
+
+    /* animation prep */
+    opacity: 0;
+    transform: translateY(40px) scale(0.96);
+    transition:
+        transform 0.6s cubic-bezier(.2,.9,.2,1),
+        box-shadow 0.6s ease,
+        background 0.6s ease;
+}
+
+/* GOLD GLOW LINE */
+.category-card::after,
+.game-card::after {
+    content: "";
+    position: absolute;
+    inset: auto -40% 0 -40%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold),
+        transparent
+    );
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+/* ICON & IMAGE POLISH */
+.category-card i {
+    font-size: 52px;
+    color: var(--gold);
+    filter: drop-shadow(0 6px 18px rgba(217,179,110,0.45));
+}
+
+.game-card img {
+    border-radius: 18px;
+    transition: transform 0.6s ease;
+}
+
+/* HOVER = LUXURY MOTION */
+.category-card:hover,
+.game-card:hover {
+    transform: translateY(-16px) scale(1.05);
+    box-shadow:
+        0 40px 90px rgba(0,0,0,0.8),
+        0 0 40px rgba(217,179,110,0.35);
+}
+
+.category-card:hover::after,
+.game-card:hover::after {
+    opacity: 1;
+}
+
+.game-card:hover img {
+    transform: scale(1.1);
+}
+
+/* ACTIVE STATE */
+.category-card:active,
+.game-card:active {
+    transform: scale(0.97);
+}
+/* STAGGERED REVEAL */
+.reveal {
+    opacity: 1 !important;
+    transform: translateY(0) scale(1) !important;
+}
+
+
+/* =========================
+   FEATURED GAME CARDS - PREMIUM
+========================= */
+.game-card {
+    background: linear-gradient(145deg, rgba(217,179,110,0.05), rgba(240,215,139,0.03));
+    border-radius: 22px;
+    overflow: hidden;
+    padding: 20px;
+    border: 1px solid rgba(217,179,110,0.2);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.6), inset 0 0 8px rgba(217,179,110,0.15);
+    transition: transform 0.5s ease, box-shadow 0.5s ease, background 0.5s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    cursor: pointer;
+}
+.game-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top right, rgba(255,255,255,0.05), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+.game-card img {
+    height: 180px;
+    border-radius: 18px;
+    object-fit: cover;
+    margin-bottom: 12px;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+.game-card h4 {
+    font-size: 1.15rem;
+    color: #fff;
+    margin-bottom: 6px;
+}
+.game-card p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+}
+.game-card .details-btn {
+    align-self: flex-start;
+    padding: 10px 18px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(217,179,110,0.2), rgba(240,215,139,0.15));
+    color: var(--gold);
+    font-weight: 600;
+    border: 1px solid rgba(217,179,110,0.3);
+    text-decoration: none;
+    transition: all 0.4s ease;
+}
+.game-card .details-btn:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 15px 35px rgba(217,179,110,0.45), 0 8px 25px rgba(0,0,0,0.5);
+    background: linear-gradient(135deg, var(--gold), var(--gold-2));
+    color: #0b0a0b;
+}
+
+/* Hover Animation */
+.game-card:hover {
+    transform: translateY(-15px) rotateX(5deg) scale(1.08);
+    box-shadow: 0 35px 70px rgba(0,0,0,0.7), 0 0 30px rgba(217,179,110,0.3);
+}
+.game-card:hover img {
+    transform: scale(1.08) rotateZ(-1deg);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+}
+.game-card:hover::before {
+    opacity: 1;
+}
+
+
+.game-card:hover img {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 992px) {
+    .category-card, .game-card {
+        padding: 22px 15px;
+    }
+    .game-card img {
+        height: 160px;
+    }
+}
+@media (max-width: 680px) {
+    .category-card {
+        padding: 18px 12px;
+    }
+    .category-card i {
+        font-size: 38px;
+    }
+    .game-card img {
+        height: 140px;
+    }
+}
+/* =========================
+   GETAWAYS PREMIUM CARDS
+========================= */
+#getaways {
+    padding: 50px 12px;
+    background: var(--bg-800);
+    color: #fff;
+    text-align: center;
+}
+
+#getaways h2 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    margin-bottom: 12px;
+    color: var(--gold);
+}
+
+#getaways p.muted {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 40px;
+    font-size: 1rem;
+}
+
+/* Getaway cards grid */
+.itineraries {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+}
+
+/* Individual card */
+.iti-card {
+    background: linear-gradient(145deg, rgba(217,179,110,0.05), rgba(240,215,139,0.03));
+    border-radius: 20px;
+    padding: 30px 20px;
+    border: 1px solid rgba(217,179,110,0.2);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6), inset 0 0 8px rgba(217,179,110,0.2);
+    transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.iti-card h4 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.iti-card p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 18px;
+    line-height: 1.4;
+}
+
+.iti-card .details-btn {
+    align-self: flex-start;
+    padding: 10px 18px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(217,179,110,0.2), rgba(240,215,139,0.15));
+    color: var(--gold);
+    font-weight: 600;
+    border: 1px solid rgba(217,179,110,0.3);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.iti-card .details-btn:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 12px 28px rgba(217,179,110,0.45), 0 8px 20px rgba(0,0,0,0.5);
+    background: linear-gradient(135deg, var(--gold), var(--gold-2));
+    color: #0b0a0b;
+}
+
+/* Hover Animation for Card */
+.iti-card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 25px 55px rgba(0,0,0,0.65), 0 0 20px rgba(217,179,110,0.25);
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    #getaways {
+        padding: 40px 12px;
+    }
+    .iti-card {
+        padding: 22px 18px;
+    }
+}
+
+@media (max-width: 680px) {
+    #getaways {
+        padding: 30px 12px;
+    }
+    .iti-card {
+        padding: 18px 15px;
+        text-align: center;
+    }
+    .iti-card h4 {
+        font-size: 1.1rem;
+    }
+    .iti-card p {
+        font-size: 0.9rem;
+    }
+    .iti-card .details-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+.category-card,
+.game-card {
+    transform-style: preserve-3d;
+    perspective: 800px; /* needed for rotateX to show depth */
+}
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+.game-card:hover img {
+    transform: scale(1.08) rotateZ(-1deg);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+}
+/* =========================
+   VIEW DETAILS – PREMIUM BUTTON
+========================= */
+.details-btn {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* shine effect */
+.details-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        120deg,
+        transparent 30%,
+        rgba(255,255,255,0.6),
+        transparent 70%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.7s ease;
+    z-index: -1;
+}
+
+.details-btn:hover {
+    transform: translateY(-6px) scale(1.08);
+    background: linear-gradient(135deg, var(--gold), var(--gold-2)) !important;
+    color: #0b0a0b !important;
+    box-shadow:
+        0 18px 40px rgba(217,179,110,0.6),
+        0 8px 20px rgba(0,0,0,0.6);
+}
+
+.details-btn:hover::after {
+    transform: translateX(120%);
+}
+
+.details-btn:active {
+    transform: scale(0.95);
+}
+/* =========================
+   CATEGORY CARD – PREMIUM FIX
+========================= */
+.category-card {
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+
+    background: linear-gradient(
+        145deg,
+        rgba(217,179,110,0.08),
+        rgba(240,215,139,0.03)
+    );
+    border-radius: 26px;
+    border: 1px solid rgba(217,179,110,0.25);
+    box-shadow:
+        0 20px 45px rgba(0,0,0,0.6),
+        inset 0 0 10px rgba(217,179,110,0.15);
+
+    transition: all 0.55s cubic-bezier(.2,.9,.2,1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* soft gold glow */
+.category-card::before {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    background: radial-gradient(
+        circle,
+        rgba(217,179,110,0.35),
+        transparent 60%
+    );
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+/* icon */
+.category-card i {
+    font-size: 56px;
+    transition: transform 0.5s ease, color 0.5s ease;
+}
+
+/* text */
+.category-card h5 {
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+/* HOVER */
+.category-card:hover {
+    transform: translateY(-18px) scale(1.08);
+    box-shadow:
+        0 40px 80px rgba(0,0,0,0.75),
+        0 0 35px rgba(217,179,110,0.45);
+}
+
+.category-card:hover::before {
+    opacity: 1;
+}
+
+.category-card:hover i {
+    transform: scale(1.25) rotate(-6deg);
+    color: var(--gold-2);
+}
+/* =========================
+   MODERN SECTION HEADING
+========================= */
+.section-heading {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    text-align: center;
+    color: var(--gold);
+    margin-bottom: 10px;
+    position: relative;
+    letter-spacing: 0.5px;
+    text-shadow: 0 8px 30px rgba(217,179,110,0.45);
+}
+
+/* gold underline glow */
+.section-heading::after {
+    content: "";
+    display: block;
+    width: 90px;
+    height: 3px;
+    margin: 14px auto 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold),
+        var(--gold-2),
+        var(--gold),
+        transparent
+    );
+    border-radius: 4px;
+    box-shadow: 0 0 18px rgba(217,179,110,0.8);
+}
+
+/* subtitle */
+.section-subtitle {
+    text-align: center;
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 620px;
+    margin: 0 auto 35px;
+    line-height: 1.5;
+}
+
+/* responsive polish */
+@media (max-width: 680px) {
+    .section-heading {
+        font-size: 1.9rem;
+    }
+    .section-subtitle {
+        font-size: 0.95rem;
+        margin-bottom: 28px;
+    }
+}
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .game-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .game-grid {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 768px) {
+    .hero {
+        height: auto;
+        min-height: 85vh;
+        margin: 10px;
+    }
+
+    .hero-body {
+        padding: 18px;
+    }
+
+    .hero p {
+        font-size: 0.95rem;
+    }
+}
+.mobile-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 12px;
+    width: 220px;
+    background: #0b0a0b;
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+    z-index: 999;
+}
+
+.mobile-menu a {
+    display: block;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.mobile-menu a:hover {
+    background: rgba(217,179,110,0.15);
+}
+@media (max-width: 576px) {
+    .category-card {
+        min-height: 160px;
+    }
+
+    .category-card i {
+        font-size: 40px;
+    }
+
+    .category-card h5 {
+        font-size: 1rem;
+    }
+}
+@media (max-width: 576px) {
+    .itineraries {
+        grid-template-columns: 1fr;
+    }
+}
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+@media (max-width: 992px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .social-icons {
+        justify-content: center;
+    }
+}
+/* Cards visible by default */
+.category-card,
+.game-card,
+.iti-card {
+    opacity: 1;
+    transform: none;
+}
+
+/* Animation only when reveal class added */
+.reveal-anim {
+    opacity: 0;
+    transform: translateY(30px) scale(0.96);
+}
+
+.reveal-anim.reveal {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+.game-card,
+.category-card {
+    will-change: transform;
+}
+
+
+</style>
+</head>
+
+<body>
+    <!-- NAV -->
+     <header class="navbar" role="banner">
+    <div class="nav-left">
+      <img src="logo.jpg" alt="Fun Zone logo" class="logo" />
+      <div>
+        <div class="brand">Fun Zone</div>
+        <div class="hint" style="font-size:0.82rem;color:var(--muted)">Games • Getaways • Family Fun</div>
+      </div>
+    </div>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="games.html">Games</a>
+      <a href="gallery1.html">Gallery</a>
+   <a href="FAQS.html">FAQS</a>
+     <a href="aboutus.html">About Us</a>
+      <a href="contact.html">Contact</a>
+      <a href="inhertity.html">Getaways</a>
+
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+
+      <a href="booknow.html" class="btn-primary" id="bookBtn">Book Now</a>
+
+    </nav>
+
+    <button class="nav-toggle btn-ghost" id="navToggle" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+
+    <div id="mobileMenu" class="mobile-menu" aria-hidden="true">
+      <a href="index.html">Home</a>
+      <a href="games.html">Games</a>
+      <a href="contact.html">Contact</a>
+      <a href="inhertity.html">Getaways</a>
+      <a href="booknow.html" id="mobileBook">Book Now</a>
+    </div>
+  </header>
+
+    <!-- HERO -->
+    <section class="hero" aria-hidden="false">
+        <video class="bg-video" autoplay muted loop playsinline>
+            <source src="3.mp4" type="video/mp4">
+            <!-- fallback poster image -->
+        </video>
+
+        <div class="hero-body" role="region" aria-label="Hero">
+            <h1>Experience Fun — Reimagined</h1>
+            <p>Premium family games and curated weekend getaways — playlists, itineraries and local experiences with a
+                luxury touch.</p>
+
+            <div class="hero-search" role="search" aria-label="Search games and locations">
+                <input id="search" type="search" placeholder="Search games or locations..."
+                    aria-label="Search games or locations">
+                <select id="filter" aria-label="Filter by category">
+                    <option value="all">All</option>
+                    <option value="inddor">Indoor</option>
+                    <option value="outdoor">Outdoor</option>
+                    <option value="kids">Kids</option>
+                    <option value="family">Family</option>
+                    <option value="males">Males</option>
+                    <option value="females">Females</option>
+                </select>
+                <button class="go" id="go">Go</button>
+            </div>
+        </div>
+    </section>
+<!-- cards categirez -->
+   <section class="container my-5">
+  <h2 class="section-heading">Choose your category</h2>
+  <p class="section-subtitle">Handpicked games for unforgettable family moments</p>
+
+  <div class="row g-4">
+
+
+    <div class="row g-4">
+        <div class="col-md-3">
+             <a href="inddor.html">
+            <div class="category-card">
+                <i class="bi bi-house-door-fill"></i>
+                <h5 class="mt-2">Indoor Games</h5>
+            </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+             <a href="outddorgame.html">
+            <div class="category-card">
+                <i class="bi bi-tree-fill"></i>
+                <h5 class="mt-2">Outdoor Games</h5>
+            </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+             <a href="family.html">
+            <div class="category-card">
+                <i class="bi bi-people-fill"></i>
+                <h5 class="mt-2">Family Games</h5>
+            </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="kids.html">
+            <div class="category-card">
+                <i class="bi bi-emoji-smile-fill"></i>
+                <h5 class="mt-2">Kids Games</h5>
+            </div>
+            </a>
+        </div>
+    </div>
+    </div>
+      </div>
+</section>
+
+
+<!-- featued cards -->
+
+    <h2 class="section-heading">Featured Games</h2>
+<p class="section-subtitle">Handpicked games for unforgettable family moments</p>
+
+        <div class="game-grid" id="featuredGrid">
+            <article class="game-card" data-id="ludo" data-type="indoor" data-audience="kids family">
+                <img 
+  src="ludo.jpg"
+  alt="Ludo"
+  loading="eager"
+  fetchpriority="high"
+  decoding="async"
+  width="400"
+  height="250"
+/>
+
+                <h4>Ludo</h4>
+                <p>Classic board game — perfect for family evenings.</p>
+                <a class="details-btn" href="ludodetail.html">View Details</a>
+            </article>
+
+            <article class="game-card" data-id="badminton" data-type="outdoor" data-audience="family males females">
+                <img src="badminton.jpg" alt="Badminton">
+                <h4>Badminton</h4>
+                <p>Fast-paced outdoor game — requires racket & shuttle.</p>
+                <a class="details-btn" href="badmintdetail.html">View Details</a>
+            </article>
+
+            <article class="game-card" data-id="puzzle" data-type="indoor" data-audience="kids females">
+                <img src="puzeel.jpg" alt="Puzzle">
+                <h4>Puzzle</h4>
+                <p>Brain-teasing puzzles for calm family time.</p>
+                <a class="details-btn" href="puzel.html">View Details</a>
+            </article>
+        </div>
+    </section>
+<!-- getaways basic  -->
+ <section id="getaways" class="getaways" aria-label="Getaways">
+       <h2 class="section-heading">Getaways</h2>
+<p class="section-subtitle">Curated 1-3 day trips near major cities — pack snacks and a camera</p>
+   
+    <div class="itineraries">
+        <article class="iti-card">
+            <h4>3-Day Picnic Near Islamabad</h4>
+            <p class="muted">Day 1: Margalla Hills hike.<br>Day 2: Rawal Lake picnic.<br>Day 3: Local food & market.</p>
+            <a class="details-btn" href="3days.html">View Details</a>
+        </article>
+
+        <article class="iti-card">
+            <h4>2-Day Beach Trip (Karachi)</h4>
+            <p class="muted">Day 1: Clifton Beach activities.<br>Day 2: Boat ride & street food.</p>
+            <a class="details-btn" href="2days.html">View  Details</a>
+        </article>
+    </div>
+</section>
+
+<!-- footer -->
+    <footer class="premium-footer">
+    <div class="footer-grid">
+
+        <!-- BRAND + IMAGE + SOCIAL -->
+        <div class="footer-col">
+            <img src="logo.jpg" alt="Fun Zone Logo" class="footer-logo">
+
+            <h3>Fun Zone</h3>
+            <p>Luxury games & curated weekend trips crafted for families.</p>
+
+            <div class="social-icons">
+                <a href="https://www.facebook.com/" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                <a href="https://www.instagram.com/reels/" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                <a href="https://www.youtube.com/" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                <a href="https://x.com/" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="games.html">Games</a>
+            <a href="contact.html">Contact</a>
+            <a href="inhertity.html">Getaways</a>
+        </div>
+
+        <div class="footer-col">
+            <h3>Popular Games</h3>
+            <a href="ludodetail.html">Ludo</a>
+            <a href="badmintdetail.html">Badminton</a>
+            <a href="puzel.html">Puzzle</a>
+        </div>
+
+        <div class="footer-col">
+            <h3>Contact</h3>
+            <p>Email: info@funzone.pk</p>
+            <p>Phone: 0314-2442894</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © <span id="year"></span>  <h4 >Fun Zone 😎 </h4>
+    </div>
+</footer>
+
+
+    <!-- Minimal JS for interactions -->
+    <script>
+        // Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Search redirect
+        document.getElementById('go').addEventListener('click', function () {
+            const q = document.getElementById('search').value.trim();
+            const f = document.getElementById('filter').value;
+            const params = new URLSearchParams();
+            if (f && f !== 'all') params.set('type', f);
+            if (q) params.set('q', q);
+            // Go to games page with params
+            window.location = 'games.html?' + params.toString();
+        });
+
+        // Mobile nav toggle
+        const navToggle = document.getElementById('navToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        navToggle.addEventListener('click', function () {
+            const expanded = this.getAttribute('aria-expanded') === 'true';
+            this.setAttribute('aria-expanded', String(!expanded));
+            if (!expanded) {
+                mobileMenu.style.display = 'block';
+                mobileMenu.setAttribute('aria-hidden', 'false');
+            } else {
+                mobileMenu.style.display = 'none';
+                mobileMenu.setAttribute('aria-hidden', 'true');
+            }
+        });
+
+        // Accessible keyboard close for mobile menu
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                mobileMenu.style.display = 'none';
+                mobileMenu.setAttribute('aria-hidden', 'true');
+                navToggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // Small progressive image loading — replace with lazy=loading in modern browsers
+       document.querySelectorAll('img').forEach(img => {
+  if (!img.closest('.hero') && !img.closest('#featuredGrid')) {
+    img.loading = 'lazy';
+  }
+});
+
+        // Optional: Book Now button quick action
+        document.getElementById('bookBtn').addEventListener('click', () => window.location = 'contact.html#book');
+
+        // If user resizes to desktop, ensure mobile menu hidden
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 920) {
+                mobileMenu.style.display = 'none';
+                mobileMenu.setAttribute('aria-hidden', 'true');
+                navToggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+
+        const themeToggle = document.getElementById("themeToggle");
+        const root = document.documentElement;
+
+        /* Load saved theme instantly */
+        if (localStorage.getItem("theme") === "light") {
+            document.body.classList.add("light-theme");
+            themeToggle.textContent = "🌚";
+        }
+
+        /* Toggle theme */
+        themeToggle.addEventListener("click", () => {
+            document.body.classList.toggle("light-theme");
+
+            if (document.body.classList.contains("light-theme")) {
+                localStorage.setItem("theme", "light");
+                themeToggle.textContent = "🌚";
+            } else {
+                localStorage.setItem("theme", "dark");
+                themeToggle.textContent = "🌙";
+            }
+        });
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+            setTimeout(() => {
+                entry.target.classList.add("reveal");
+            }, index * 120); // stagger delay
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.2 });
+
+document.querySelectorAll(
+    ".category-card, .game-card, .iti-card"
+).forEach(card => observer.observe(card));
+document.querySelectorAll(
+  ".category-card, .game-card, .iti-card"
+).forEach(card => {
+  card.classList.add("reveal-anim"); // animation class
+  observer.observe(card);
+});
+
+    </script>
+</body>
+
+</html>

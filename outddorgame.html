@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Games – Fun Zone</title>
+
+   
+
+<!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="nv+footer.css">
+       <link rel="icon" type="image/x-icon" href="logo.jpg" />
+  <style>
+/* ================= ROOT & THEME ================= */
+:root {
+    --bg-900: #070607;
+    --bg-800: #0b0a0b;
+    --muted: #a8a0a0;
+    --gold: #d9b36e;
+    --gold-2: #f0d78b;
+    --transition: 320ms cubic-bezier(.2, .9, .2, 1);
+}
+
+body {
+    font-family: "Inter", system-ui;
+    background: var(--bg-900);
+    color: #e8e5e0;
+    line-height: 1.45;
+    transition: var(--transition);
+}
+
+/* LIGHT THEME */
+body.light-theme {
+    background: #faf3e9;
+    color: #222;
+}
+
+/* ================= THEME TOGGLE BUTTON ================= */
+.theme-toggle {
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.08);
+    color: var(--gold);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.theme-toggle:hover {
+    transform: translateY(-3px);
+}
+
+/* ================= MODERN GAME CARD ================= */
+/* ================= PREMIUM ANIMATED GAME CARD ================= */
+.game-card {
+    position: relative;
+    padding: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.05);
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+    transform: translateY(30px);
+    opacity: 0;
+    animation: fadeInUp 0.6s forwards;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+body.light-theme .game-card {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(0,0,0,0.08);
+}
+
+.game-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.game-card:hover img {
+    transform: scale(1.08) rotate(1deg);
+    filter: brightness(1.08);
+}
+
+.game-card h4 {
+    margin: 12px 16px 4px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+.game-card p {
+    margin: 0 16px 12px;
+    font-size: 0.95rem;
+    color: var(--muted);
+}
+
+.game-card .details-btn {
+    margin: 0 16px 16px;
+    width: calc(100% - 32px);
+    text-align: center;
+    padding: 10px 0;
+    font-weight: 700;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #d9b36e, #f0d78b);
+    color: #0b0a0b;
+    transition: all 0.35s ease;
+    display: inline-block;
+    text-decoration: none;
+    box-shadow: 0 6px 25px rgba(217, 179, 110, 0.35);
+}
+
+.game-card .details-btn:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 15px 35px rgba(217, 179, 110, 0.6);
+    background: linear-gradient(135deg, #f0d78b, #d9b36e);
+    color: #0b0a0b;
+}
+
+/* HOVER CARD EFFECT */
+.game-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 25px 50px rgba(217, 179, 110, 0.55), 0 10px 20px rgba(0,0,0,0.3);
+    border: 1px solid rgba(217,179,110,0.4);
+}
+
+/* ANIMATION KEYFRAMES */
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* STAGGERED ANIMATION */
+.row.g-4 .col-md-4:nth-child(1) .game-card { animation-delay: 0.1s; }
+.row.g-4 .col-md-4:nth-child(2) .game-card { animation-delay: 0.2s; }
+.row.g-4 .col-md-4:nth-child(3) .game-card { animation-delay: 0.3s; }
+.row.g-4 + .row.g-4 .col-md-4:nth-child(1) .game-card { animation-delay: 0.4s; }
+.row.g-4 + .row.g-4 .col-md-4:nth-child(2) .game-card { animation-delay: 0.5s; }
+.row.g-4 + .row.g-4 .col-md-4:nth-child(3) .game-card { animation-delay: 0.6s; }
+
+/* RESPONSIVE ADJUSTMENTS */
+@media (max-width: 992px) { .game-card img { height: 180px; } }
+@media (max-width: 768px) { 
+    .game-card img { height: 160px; } 
+    .game-card h4 { font-size: 1.15rem; } 
+    .game-card p { font-size: 0.9rem; } 
+}
+@media (max-width: 576px) { 
+    .game-card img { height: 140px; } 
+    .game-card h4 { font-size: 1rem; } 
+}
+
+/* ================= BOOK NOW BUTTON ================= */
+#bookBtn,
+#mobileBook {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 18px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.4px;
+    color: #0b0a0b;
+    background: linear-gradient(135deg, #d9b36e, #f0d78b);
+    border: none;
+    cursor: pointer;
+    overflow: hidden;
+    text-decoration: none;
+    transition: all 0.35s ease;
+    box-shadow: 0 12px 30px rgba(217, 179, 110, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+#bookBtn::before,
+#mobileBook::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 120%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.6), transparent);
+    transition: 0.6s;
+}
+
+#bookBtn:hover,
+#mobileBook:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 18px 45px rgba(217, 179, 110, 0.35), 0 4px 12px rgba(0,0,0,0.4);
+}
+
+#bookBtn:hover::before,
+#mobileBook:hover::before {
+    left: 120%;
+}
+
+#bookBtn:active,
+#mobileBook:active {
+    transform: scale(0.96);
+}
+
+body.light-theme #bookBtn,
+body.light-theme #mobileBook {
+    color: #2b1b00;
+    background: linear-gradient(135deg, #cfa23a, #f3d27a);
+    box-shadow: 0 10px 28px rgba(184, 134, 11, 0.35);
+}
+/* ===== REMOVE UNDERLINE FROM FOOTER LINKS ===== */
+.premium-footer a {
+    text-decoration: none !important;
+}
+
+.premium-footer a:hover {
+    text-decoration: none !important;
+}
+.nav-links a:hover,
+.mobile-menu a:hover,
+.premium-footer a:hover {
+    color: var(--gold);
+}
+/* ===== REMOVE UNDERLINE FROM NAVBAR LINKS ===== */
+.nav-links a,
+.mobile-menu a {
+    text-decoration: none !important;
+}
+
+.nav-links a:hover,
+.mobile-menu a:hover {
+    text-decoration: none !important;
+}
+
+/* ================= MOBILE MENU RESPONSIVENESS ================= */
+.mobile-menu {
+    display: none;
+    flex-direction: column;
+    background: var(--bg-800);
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 200px;
+    border-radius: 0 0 12px 12px;
+    padding: 12px;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.mobile-menu a {
+    margin: 8px 0;
+    color: #e8e5e0;
+    font-weight: 500;
+}
+
+body.light-theme .mobile-menu {
+    background: #fff;
+    color: #222;
+}
+
+.nav-toggle {
+    display: none;
+}
+
+/* ================= RESPONSIVE GRID FOR GAMES ================= */
+@media (max-width: 1200px) {
+    .row.g-4 .col-md-4 {
+        flex: 0 0 45%;
+        max-width: 45%;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none; /* Hide navbar links on mobile */
+    }
+    .nav-toggle {
+        display: inline-block; /* Show hamburger */
+    }
+    .row.g-4 .col-md-4 {
+        flex: 0 0 90%;
+        max-width: 90%;
+    }
+    .theme-toggle {
+        margin-top: 10px;
+    }
+}
+
+/* ================= FOOTER RESPONSIVENESS ================= */
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+@media (max-width: 992px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .footer-col img.footer-logo {
+        margin: 0 auto;
+    }
+}
+
+/* ================= GAME CARD TEXT RESPONSIVENESS ================= */
+.game-card h4 {
+    font-size: 1.25rem;
+}
+
+@media (max-width: 768px) {
+    .game-card h4 {
+        font-size: 1.1rem;
+    }
+    .game-card p {
+        font-size: 0.85rem;
+    }
+    .details-btn {
+        padding: 8px 0;
+        font-size: 0.9rem;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+   <!-- NAV -->
+  <header class="navbar" role="banner">
+    <div class="nav-left">
+      <img src="logo.jpg" alt="Fun Zone logo" class="logo" />
+      <div>
+        <div class="brand">Fun Zone</div>
+        <div class="hint" style="font-size:0.82rem;color:var(--muted)">Games • Getaways • Family Fun</div>
+      </div>
+    </div>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="games.html">Games</a>
+      <a href="gallery1.html">Gallery</a>
+   <a href="FAQS.html">FAQS</a>
+     <a href="aboutus.html">About Us</a>
+      <a href="contact.html">Contact</a>
+      <a href="inhertity.html">Getaways</a>
+
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+
+      <a href="booknow.html" class="btn-primary" id="bookBtn">Book Now</a>
+
+    </nav>
+
+    <button class="nav-toggle btn-ghost" id="navToggle" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+
+     <div id="mobileMenu" class="mobile-menu" aria-hidden="true">
+      <a href="index.html">Home</a>
+      <a href="games.html">Games</a>
+      <a href="contact.html">Contact</a>
+      <a href="inhertity.html">Getaways</a>
+      <a href="booknow.html" id="mobileBook">Book Now</a>
+    </div>
+  </header>
+
+<main class="container my-5">
+  <section class="games-list">
+    <h2 class="mb-4 text-center" style="color:var(--gold);">Outdoor Games</h2>
+
+    <div class="row g-4 justify-content-center">
+      <!-- Card 1 -->
+      <div class="col-md-4">
+        <div class="game-card">
+          <img src="football.jpg" alt="Football" class="img-fluid">
+          <h4>Football</h4>
+          <p>Outdoor • Family, Males, Females</p>
+          <a class="details-btn" href="footbal.html">View Details</a>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-md-4">
+        <div class="game-card">
+          <img src="arc.jpg" alt="Archery" class="img-fluid">
+          <h4>Archery</h4>
+          <p>Outdoor • Males, Family</p>
+          <a class="details-btn" href="Archery.html">View Details</a>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-md-4">
+        <div class="game-card">
+          <img src="fri.jpg" alt="Frisbee" class="img-fluid">
+          <h4>Frisbee</h4>
+          <p>Outdoor • Family, Kids</p>
+          <a class="details-btn" href="frisbe.html">View Details</a>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="col-md-4">
+        <div class="game-card">
+          <img src="hikdetail.jpg" alt="Hiking" class="img-fluid">
+          <h4>Hiking</h4>
+          <p>Outdoor • Males, Females, Family</p>
+          <a class="details-btn" href="hiking.html">View Details</a>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="col-md-4">
+        <div class="game-card">
+          <img src="cric.jpg" alt="Cricket" class="img-fluid">
+          <h4>Cricket</h4>
+          <p>Outdoor • Family, Males</p>
+          <a class="details-btn" href="cricket.html">View Details</a>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="col-md-4">
+        <div class="game-card">
+          <img src="badminton.jpg" alt="Badminton" class="img-fluid">
+          <h4>Badminton</h4>
+          <p>Outdoor • Males, Females, Family</p>
+          <a class="details-btn" href="badmintdetail.html">View Details</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+    <!-- FOOTER -->
+    <footer class="premium-footer">
+    <div class="footer-grid">
+
+        <!-- BRAND + IMAGE + SOCIAL -->
+        <div class="footer-col">
+            <img src="logo.jpg" alt="Fun Zone Logo" class="footer-logo">
+
+            <h3>Fun Zone</h3>
+            <p>Luxury games & curated weekend trips crafted for families.</p>
+
+            <div class="social-icons">
+                <a href="https://www.facebook.com/" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                <a href="https://www.instagram.com/reels/" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                <a href="https://www.youtube.com/" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                <a href="https://x.com/" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="games.html">Games</a>
+            <a href="contact.html">Contact</a>
+            <a href="inhertity.html">Getaways</a>
+        </div>
+
+        <div class="footer-col">
+            <h3>Popular Games</h3>
+            <a href="ludodetail.html">Ludo</a>
+            <a href="badmintdetail.html">Badminton</a>
+            <a href="puzel.html">Puzzle</a>
+        </div>
+
+        <div class="footer-col">
+            <h3>Contact</h3>
+            <p>Email: info@funzone.pk</p>
+            <p>Phone: 0314-2442894</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © <span id="year"></span>  <h4 >Fun Zone 😎 </h4>
+    </div>
+</footer>
+<script>
+const themeToggle = document.getElementById("themeToggle");
+const navToggle = document.getElementById("navToggle");
+const mobileMenu = document.getElementById("mobileMenu");
+
+/* THEME TOGGLE */
+const savedTheme = localStorage.getItem("theme");
+if (savedTheme === "light") {
+    document.body.classList.add("light-theme");
+    themeToggle.textContent = "🌚";
+}
+
+themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("light-theme");
+    const isLight = document.body.classList.contains("light-theme");
+    localStorage.setItem("theme", isLight ? "light" : "dark");
+    themeToggle.textContent = isLight ? "🌚" : "🌙";
+});
+
+/* MOBILE MENU */
+navToggle.addEventListener("click", () => {
+    mobileMenu.style.display =
+        mobileMenu.style.display === "block" ? "none" : "block";
+});
+navToggle.addEventListener("click", () => {
+    if (mobileMenu.style.display === "block") {
+        mobileMenu.style.display = "none";
+    } else {
+        mobileMenu.style.display = "flex";
+        mobileMenu.style.flexDirection = "column";
+    }
+});
+
+// Close mobile menu when clicking outside
+document.addEventListener("click", (e) => {
+    if (!mobileMenu.contains(e.target) && !navToggle.contains(e.target)) {
+        mobileMenu.style.display = "none";
+    }
+});
+
+</script>
+
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fun Zone</title>
+
+  <!-- Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="nv+footer.css">
+  <meta name="theme-color" content="#0b0a0b">
+     <link rel="icon" type="image/x-icon" href="logo.jpg" />
+
+  <style>
+    /* ================= GLOBAL THEME ================= */
+    :root {
+      --bg-main: #0b0a0b;
+      --bg-glass: rgba(255, 255, 255, 0.06);
+      --bg-card: rgba(255, 255, 255, 0.08);
+
+      --text-main: #f5f3ef;
+      --text-muted: #b5b0a8;
+
+      --gold: #d9b36e;
+      --gold-soft: #f0d78b;
+
+      --border-gold: rgba(217, 179, 110, 0.35);
+
+      --radius: 18px;
+      --transition: 0.35s ease;
+    }
+
+    /* LIGHT THEME OVERRIDES */
+    body.light-theme {
+      --bg-main: #faf3e9;
+      --bg-glass: rgba(0, 0, 0, 0.05);
+      --bg-card: rgba(0, 0, 0, 0.06);
+
+      --text-main: #1f1f1f;
+      --text-muted: #555;
+
+      --border-gold: rgba(217, 179, 110, 0.5);
+    }
+
+    /* ================= BODY ================= */
+    body {
+      font-family: "Inter", system-ui;
+      background: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.45;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    /* ================= TEXT MUTED ================= */
+    .text-muted {
+      color: var(--text-muted) !important;
+    }
+
+    /* ================= NAVBAR & FOOTER ================= */
+    .navbar,
+    .premium-footer {
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(12px);
+      transition: var(--transition);
+    }
+
+    body.light-theme .navbar,
+    body.light-theme .premium-footer {
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    /* ================= THEME TOGGLE ================= */
+    .theme-toggle {
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--gold);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .theme-toggle:hover {
+      transform: translateY(-3px);
+    }
+
+    /* ================= NAV LINKS ================= */
+    .nav-links a,
+    .mobile-menu a,
+    .premium-footer a {
+      text-decoration: none !important;
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover,
+    .mobile-menu a:hover,
+    .premium-footer a:hover {
+      color: var(--gold);
+    }
+
+    /* ================= SECTION TITLES ================= */
+    .section-title {
+      font-family: "Playfair Display", serif;
+      font-size: 2.4rem;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+    }
+
+    /* ================= INFO BOX / GLASS CARD ================= */
+    .info-box {
+      background: linear-gradient(145deg, var(--bg-card), var(--bg-glass));
+      border-radius: var(--radius);
+      padding: 28px;
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .info-box:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 30px 70px rgba(217, 179, 110, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    /* ================= PREMIUM BANNER ================= */
+    .premium-banner {
+      position: relative;
+      height: 100%;
+      min-height: 320px;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+    }
+
+    .premium-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 8s ease;
+    }
+
+    .premium-banner:hover img {
+      transform: scale(1.08);
+    }
+
+    .banner-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.8)),
+        radial-gradient(circle at top left, rgba(217, 179, 110, 0.25), transparent 60%);
+    }
+
+    .banner-text {
+      position: absolute;
+      bottom: 28px;
+      left: 28px;
+      z-index: 2;
+    }
+
+    .banner-text h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .banner-text p {
+      color: #eee;
+      opacity: 0.9;
+    }
+
+    /* ================= STEP BOXES ================= */
+    .step-box {
+      background: rgba(217, 179, 110, 0.08);
+      border-left: 4px solid var(--gold);
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-top: 12px;
+      font-weight: 500;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .step-box:hover {
+      transform: translateX(6px);
+      box-shadow: 0 12px 30px rgba(217, 179, 110, 0.3);
+    }
+
+    /* ================= CTA BUTTON ================= */
+    .ultra-download-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 34px;
+      border-radius: 60px;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--gold), var(--gold-soft));
+      color: #0b0a0b;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      box-shadow: 0 20px 45px rgba(217, 179, 110, 0.45),
+        inset 0 2px 0 rgba(255, 255, 255, 0.7);
+      transition: all 0.35s ease;
+      overflow: hidden;
+    }
+
+    .ultra-download-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.5), transparent 70%);
+      transform: translateX(-100%);
+      transition: transform 0.9s ease;
+    }
+
+    .ultra-download-btn:hover::before {
+      transform: translateX(100%);
+    }
+
+    .ultra-download-btn:hover {
+      transform: translateY(-6px) scale(1.05);
+      box-shadow: 0 35px 80px rgba(217, 179, 110, 0.7),
+        inset 0 2px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    /* ================= ICON BUBBLE ================= */
+    .btn-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 768px) {
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .banner-text h2 {
+        font-size: 1.6rem;
+      }
+
+      .ultra-download-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    /* ================= VALUE ICONS ================= */
+    .value-icon {
+      font-size: 2.2rem;
+      color: var(--gold);
+    }
+
+    /* ================= COUNTERS ================= */
+    .counter {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    /* ================= TEAM ================= */
+    .team-img {
+      width: 110px;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      box-shadow: 0 10px 25px rgba(217, 179, 110, 0.4);
+    }
+
+    .team-icon {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin: 0 auto;
+      font-size: 2.6rem;
+      color: var(--gold);
+      background: radial-gradient(circle at top, rgba(217, 179, 110, 0.35), rgba(217, 179, 110, 0.08));
+      border: 2px solid rgba(217, 179, 110, 0.6);
+      box-shadow: 0 12px 30px rgba(217, 179, 110, 0.45),
+        inset 0 2px 4px rgba(255, 255, 255, 0.25);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .info-box:hover .team-icon {
+      transform: scale(1.08);
+      box-shadow: 0 18px 45px rgba(217, 179, 110, 0.65),
+        inset 0 2px 6px rgba(255, 255, 255, 0.35);
+    }
+
+    /* ================= TEAM TITLES ================= */
+    .info-box h5 {
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      font-size: 1.05rem;
+    }
+
+    /* ================= SECTION SPACING ================= */
+    section {
+      scroll-margin-top: 80px;
+    }
+/* ================= Who We Are Section ================= */
+.who-we-are .info-card {
+  background: linear-gradient(145deg, rgba(217,179,110,0.08), rgba(255,255,255,0.05));
+  padding: 40px;
+  border-radius: 25px;
+  border: 1px solid rgba(217, 179, 110, 0.3);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.who-we-are .info-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 60px rgba(217, 179, 110, 0.4);
+}
+
+.who-we-are .title {
+  font-family: "Playfair Display", serif;
+  font-size: 1.9rem;
+  color: #d9b36e;
+  margin-bottom: 20px;
+}
+
+.who-we-are .info-card p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-main, #f5f3ef);
+}
+
+.who-we-are .highlights .highlight {
+  background: rgba(217,179,110,0.06);
+  border-left: 4px solid #d9b36e;
+  padding: 12px 15px;
+  border-radius: 12px;
+  font-weight: 500;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.who-we-are .highlights .highlight:hover {
+  transform: translateX(6px);
+  box-shadow: 0 12px 25px rgba(217, 179, 110, 0.3);
+}
+
+/* ================= Image Card ================= */
+.who-we-are .image-card {
+  position: relative;
+  border-radius: 25px;
+  overflow: hidden;
+  height: 100%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.who-we-are .image-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.who-we-are .image-card:hover img {
+  transform: scale(1.05);
+}
+
+.who-we-are .image-card .overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.6));
+}
+
+.who-we-are .image-card .image-text {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  color: #fff;
+}
+
+.who-we-are .image-card .image-text h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 1.8rem;
+  color: #d9b36e;
+  margin-bottom: 6px;
+}
+
+.who-we-are .image-card .image-text p {
+  opacity: 0.9;
+  font-size: 1rem;
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 768px) {
+  .who-we-are .title {
+    font-size: 1.6rem;
+  }
+
+  .who-we-are .image-card .image-text h2 {
+    font-size: 1.4rem;
+  }
+
+  .who-we-are .info-card {
+    padding: 25px;
+  }
+}
+
+ .team-icon {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 0 auto;
+  font-size: 2.6rem;
+  color: var(--gold);
+  background: radial-gradient(circle at top, rgba(217, 179, 110, 0.35), rgba(217, 179, 110, 0.08));
+  border: 2px solid rgba(217, 179, 110, 0.6);
+  box-shadow: 0 12px 30px rgba(217, 179, 110, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.25);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.info-box:hover .team-icon {
+  transform: scale(1.08);
+  box-shadow: 0 18px 45px rgba(217, 179, 110, 0.65), inset 0 2px 6px rgba(255, 255, 255, 0.35);
+}
+/* =========================================================
+   GLOBAL RESPONSIVE SAFETY
+========================================================= */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* =========================================================
+   NAVBAR RESPONSIVENESS
+========================================================= */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.nav-toggle {
+  display: none;
+  font-size: 1.7rem;
+  background: none;
+  border: none;
+  color: var(--gold);
+}
+
+/* MOBILE NAV */
+@media (max-width: 992px) {
+  .nav-links {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  .mobile-menu {
+    position: absolute;
+    top: 70px;
+    right: 16px;
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(14px);
+    border-radius: 16px;
+    padding: 14px;
+    width: 220px;
+    display: none;
+    flex-direction: column;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    z-index: 1000;
+  }
+
+  body.light-theme .mobile-menu {
+    background: rgba(255, 255, 255, 0.95);
+  }
+
+  .mobile-menu a {
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: 500;
+  }
+}
+
+/* =========================================================
+   TYPOGRAPHY RESPONSIVENESS
+========================================================= */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  .section-title {
+    font-size: 1.9rem;
+  }
+
+  p {
+    font-size: 0.96rem;
+  }
+}
+
+@media (max-width: 576px) {
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  .section-title {
+    font-size: 1.65rem;
+  }
+
+  p {
+    font-size: 0.94rem;
+  }
+}
+
+/* =========================================================
+   WHO WE ARE SECTION
+========================================================= */
+@media (max-width: 768px) {
+  .who-we-are .row {
+    text-align: center;
+  }
+
+  .who-we-are .info-card {
+    padding: 22px;
+  }
+
+  .who-we-are .highlights .highlight {
+    font-size: 0.95rem;
+  }
+}
+
+/* =========================================================
+   IMAGE CARDS & BANNERS
+========================================================= */
+@media (max-width: 768px) {
+  .image-card,
+  .premium-banner {
+    min-height: 220px;
+  }
+
+  .image-text h2,
+  .banner-text h2 {
+    font-size: 1.4rem;
+  }
+
+  .image-text p,
+  .banner-text p {
+    font-size: 0.9rem;
+  }
+
+  .banner-text,
+  .image-text {
+    bottom: 14px;
+    left: 14px;
+  }
+}
+
+/* =========================================================
+   BUTTON RESPONSIVENESS
+========================================================= */
+@media (max-width: 576px) {
+  .ultra-download-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 14px 20px;
+    font-size: 1rem;
+  }
+
+  .btn-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+}
+
+/* =========================================================
+   COUNTERS
+========================================================= */
+@media (max-width: 768px) {
+  .counter {
+    font-size: 2rem;
+  }
+}
+
+/* =========================================================
+   TEAM SECTION
+========================================================= */
+@media (max-width: 768px) {
+  .team-icon {
+    width: 90px;
+    height: 90px;
+    font-size: 2.2rem;
+  }
+
+  .info-box h5 {
+    font-size: 0.95rem;
+  }
+}
+
+/* =========================================================
+   FOOTER RESPONSIVENESS
+========================================================= */
+@media (max-width: 768px) {
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 26px;
+    text-align: center;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+
+  .footer-logo {
+    margin: 0 auto;
+  }
+}
+
+/* =========================================================
+   TOUCH OPTIMIZATION
+========================================================= */
+@media (max-width: 576px) {
+  a, button {
+    min-height: 44px;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= ABOUT HERO ================= -->
+  <header class="navbar" role="banner">
+    <div class="nav-left">
+      <img src="logo.jpg" alt="Fun Zone logo" class="logo" />
+      <div>
+        <div class="brand">Fun Zone</div>
+        <div class="hint" style="font-size:0.82rem;color:var(--muted)">Games • Getaways • Family Fun</div>
+      </div>
+    </div>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="games.html">Games</a>
+      <a href="gallery1.html">Gallery</a>
+      <a href="FAQS.html">FAQS</a>
+        <a href="aboutus.html">About Us</a>
+      <a href="contact.html">Contact</a>
+      <a href="inhertity.html">Getaways</a>
+
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+
+      <a href="booknow.html" class="btn-primary" id="bookBtn">Book Now</a>
+
+    </nav>
+
+    <button class="nav-toggle btn-ghost" id="navToggle" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+
+     <div id="mobileMenu" class="mobile-menu" aria-hidden="true">
+      <a href="index.html">Home</a>
+      <a href="games.html">Games</a>
+      <a href="contact.html">Contact</a>
+      <a href="inhertity.html">Getaways</a>
+      <a href="booknow.html" id="mobileBook">Book Now</a>
+    </div>
+  </header>
+
+  <section class="container mt-5">
+    <div class="info-box text-center">
+      <h1 class="fw-bold section-title">About Fun Zone</h1>
+      <p class="mt-3">
+        Where <strong>games</strong>, <strong>family moments</strong>, and
+        <strong>luxury experiences</strong> come together.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT CONTENT ================= -->
+<!-- ================= ABOUT CONTENT ================= -->
+<section class="who-we-are container mt-5">
+  <div class="row g-4 align-items-center">
+
+    <!-- LEFT TEXT -->
+    <div class="col-md-6">
+      <div class="info-card h-100">
+        <h4 class="title">Who We Are</h4>
+        <p>
+          <strong>Fun Zone</strong> is Pakistan’s premier entertainment platform, dedicated to creating <strong>memorable experiences</strong> for families, friends, and communities. We combine <strong>fun, safety, and luxury</strong> to make every moment special.
+        </p>
+        <p>
+          From indoor board games, sports, and outdoor adventures to curated weekend getaways, we focus on <strong>quality, joy, and convenience</strong> for all ages.
+        </p>
+
+        <!-- Modern Highlights -->
+        <div class="row highlights g-3">
+          <div class="col-6">
+            <div class="highlight">
+              🎯 <strong>50+ Activities</strong>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="highlight">
+              👨‍👩‍👧‍👦 <strong>Family-Friendly</strong>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="highlight">
+              🌿 <strong>Weekend Getaways</strong>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="highlight">
+              ✨ <strong>Safe & Modern</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT IMAGE -->
+    <div class="col-md-6">
+      <div class="image-card">
+        <img src="che.jpg" alt="Fun Zone Experience">
+        <div class="overlay"></div>
+        <div class="image-text">
+          <h2>Fun • Family • Freedom</h2>
+          <p>Creating memories that last a lifetime</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+  <!-- ================= MISSION / VISION ================= -->
+  <section class="container mt-5">
+    <div class="row g-4">
+
+      <div class="col-md-6">
+        <div class="info-box">
+          <h4 class="fw-bold text-success">
+            <i class="bi bi-flag-fill"></i> Our Mission
+          </h4>
+          <p class="mt-3">
+            To deliver premium-quality games and travel experiences that
+            promote bonding, relaxation, and happiness for families
+            and individuals.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="info-box">
+          <h4 class="fw-bold text-primary">
+            <i class="bi bi-eye-fill"></i> Our Vision
+          </h4>
+          <p class="mt-3">
+            To become Pakistan’s most trusted platform for luxury
+            family entertainment and curated getaways.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= WHY CHOOSE US ================= -->
+  <section class="container mt-5">
+    <div class="info-box">
+      <h4 class="fw-bold section-title">Why Choose Fun Zone?</h4>
+
+      <div class="step-box">🎯 Premium-quality indoor & outdoor games</div>
+      <div class="step-box">👨‍👩‍👧‍👦 Family-friendly experiences for all ages</div>
+      <div class="step-box">🌿 Carefully planned weekend getaways</div>
+      <div class="step-box">✨ Modern, safe & enjoyable environments</div>
+      <div class="step-box">💎 Trusted service with a luxury touch</div>
+    </div>
+  </section>
+  <section class="container mt-5">
+    <h2 class="section-title text-center mb-4">Our Core Values</h2>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="info-box text-center">
+          <i class="bi bi-heart-fill value-icon"></i>
+          <h5 class="mt-3">Passion</h5>
+          <p>We create joyful experiences with love and dedication.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="info-box text-center">
+          <i class="bi bi-shield-check value-icon"></i>
+          <h5 class="mt-3">Trust & Safety</h5>
+          <p>Your family’s comfort and safety are our top priority.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="info-box text-center">
+          <i class="bi bi-gem value-icon"></i>
+          <h5 class="mt-3">Premium Quality</h5>
+          <p>Luxury service with carefully curated activities.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="container mt-5">
+    <div class="row g-4 text-center">
+
+      <div class="col-md-3">
+        <div class="info-box">
+          <h2 class="counter">50+</h2>
+          <p>Premium Games</p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="info-box">
+          <h2 class="counter">1000+</h2>
+          <p>Happy Families</p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="info-box">
+          <h2 class="counter">25+</h2>
+          <p>Weekend Getaways</p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="info-box">
+          <h2 class="counter">5★</h2>
+          <p>Customer Rating</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <section class="container mt-5">
+  <h2 class="section-title text-center mb-4">Meet Our Team</h2>
+
+  <!-- ROW 1 -->
+  <div class="row g-4 justify-content-center">
+
+    <div class="col-md-4">
+      <div class="info-box text-center">
+        <div class="team-icon">
+          <i class="bi bi-person-fill"></i>
+        </div>
+        <h5 class="mt-3">Saqib Tariq</h5>
+        <p class="text-muted">Founder & Creative Lead</p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="info-box text-center">
+        <div class="team-icon">
+          <i class="bi bi-person-fill"></i>
+        </div>
+        <h5 class="mt-3">Husssain</h5>
+        <p class="text-muted">Operations Head</p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="info-box text-center">
+        <div class="team-icon">
+          <i class="bi bi-person-fill"></i>
+        </div>
+        <h5 class="mt-3">Usama</h5>
+        <p class="text-muted">Marketing Lead</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ROW 2 -->
+  <div class="row g-4 justify-content-center mt-2">
+
+    <div class="col-md-4">
+      <div class="info-box text-center">
+        <div class="team-icon">
+          <i class="bi bi-person-fill"></i>
+        </div>
+        <h5 class="mt-3">Raza </h5>
+        <p class="text-muted">Client Care</p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="info-box text-center">
+        <div class="team-icon">
+          <i class="bi bi-person-fill"></i>
+        </div>
+        <h5 class="mt-3">Usama Saqib</h5>
+        <p class="text-muted">Manager</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+  <!-- ================= CTA ================= -->
+  <section class="container text-center mt-5 mb-5">
+    <a href="contact.html" class="ultra-download-btn">
+      <span class="btn-icon">
+        <i class="bi bi-chat-dots-fill"></i>
+      </span>
+      <span class="btn-text">
+        Contact Us
+        <small>Let’s plan something fun</small>
+      </span>
+    </a>
+  </section>
+
+  <footer class="premium-footer">
+    <div class="footer-grid">
+
+      <!-- BRAND + IMAGE + SOCIAL -->
+      <div class="footer-col">
+        <img src="logo.jpg" alt="Fun Zone Logo" class="footer-logo">
+
+        <h3>Fun Zone</h3>
+        <p>Luxury games & curated weekend trips crafted for families.</p>
+
+        <div class="social-icons">
+          <a href="https://www.facebook.com/" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="https://www.instagram.com/reels/" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="https://www.youtube.com/" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          <a href="https://x.com/" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="games.html">Games</a>
+        <a href="contact.html">Contact</a>
+        <a href="inhertity.html">Getaways</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Popular Games</h3>
+        <a href="ludodetail.html">Ludo</a>
+        <a href="badmintdetail.html">Badminton</a>
+        <a href="puzel.html">Puzzle</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <p>Email: info@funzone.pk</p>
+        <p>Phone: 0314-2442894</p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © <span id="year"></span>
+      <h4>Fun Zone 😎 </h4>
+    </div>
+  </footer>
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+    const navToggle = document.getElementById("navToggle");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    /* THEME TOGGLE */
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "light") {
+      document.body.classList.add("light-theme");
+      themeToggle.textContent = "🌚";
+    }
+
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("light-theme");
+      const isLight = document.body.classList.contains("light-theme");
+      localStorage.setItem("theme", isLight ? "light" : "dark");
+      themeToggle.textContent = isLight ? "🌚" : "🌙";
+    });
+
+    /* MOBILE MENU */
+    navToggle.addEventListener("click", () => {
+      mobileMenu.style.display =
+        mobileMenu.style.display === "block" ? "none" : "block";
+    });
+  </script>
+</body>
+
+</html>

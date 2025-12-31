@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Fun Zone – Games & Getaways</title>
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="nv+footer.css">
+       <link rel="icon" type="image/x-icon" href="logo.jpg" />
+ <style>/* ======================
+   THEME VARIABLES
+====================== */
+:root {
+  --bg-900: #070607;
+  --bg-800: #0b0a0b;
+  --muted: #a8a0a0;
+  --gold: #d9b36e;
+  --gold-2: #f0d78b;
+  --radius: 14px;
+  --transition: 300ms ease;
+}
+
+/* ======================
+   BASE
+====================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background: var(--bg-900);
+  color: #e8e5e0;
+  line-height: 1.5;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ======================
+   THEME TOGGLE
+====================== */
+.light-theme {
+  --bg-900: #f4f1eb;
+  --bg-800: #ffffff;
+  --muted: #555;
+  --gold: #b8860b;
+  --gold-2: #d4af37;
+  color: #222;
+}
+
+.theme-toggle {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.1);
+  background: transparent;
+  color: var(--gold);
+  cursor: pointer;
+}
+
+/* ======================
+   GALLERY HEADER
+====================== */
+.text-center h1 {
+  font-family: "Playfair Display", serif;
+  color: var(--gold);
+}
+
+.text-center p {
+  color: var(--muted);
+}
+
+/* ======================
+   CATEGORY PILLS
+====================== */
+.category-pill {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(217,179,110,.3);
+  color: var(--gold);
+  padding: 8px 18px;
+  border-radius: 30px;
+  margin: 6px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.category-pill:hover,
+.category-pill.active {
+  background: linear-gradient(135deg, var(--gold), var(--gold-2));
+  color: #0b0a0b;
+  box-shadow: 0 8px 20px rgba(217,179,110,.4);
+}
+
+.gallery-wrapper {
+  display: flex;
+  justify-content: center;
+ 
+  perspective: 1200px;
+}
+
+.gallery-stack {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  height: 360px;
+}
+
+/* GALLERY CARD */
+.gallery-card {
+  position: absolute;
+  width: 250px;
+  height: 330px;
+  border-radius: 20px;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(217, 179, 110, 0.3);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+  opacity: 0;
+  transform: translateY(20px) scale(0.95) rotateY(var(--rotate, 0deg));
+  transition: transform 0.5s cubic-bezier(.2,.8,.2,1), box-shadow 0.5s;
+}
+
+/* IMAGE */
+.gallery-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.95) saturate(1.1);
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+/* HOVER EFFECT */
+.gallery-card:hover {
+  transform: translateY(-15px) scale(1.08) rotateY(0deg);
+  z-index: 10;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.6), 0 0 25px rgba(217,179,110,0.6);
+}
+
+.gallery-card:hover img {
+  transform: scale(1.05);
+  filter: brightness(1);
+}
+
+/* CARD STACK */
+.c1 { left: 0;   --rotate: 8deg; }
+.c2 { left: 200px; --rotate: 4deg; }
+.c3 { left: 400px; --rotate: 0deg; }
+.c4 { left: 600px; --rotate: -4deg; }
+.c5 { left: 800px; --rotate: -8deg; }
+
+/* ANIMATION */
+@keyframes cardFade {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateY(var(--rotate,0deg));
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .gallery-stack {
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 15px;
+  }
+  .gallery-card {
+    position: relative !important;
+    width: 100%;
+    height: 220px;
+    transform: none !important;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  }
+}
+@media (max-width: 992px) and (min-width: 769px) {
+  .gallery-stack {
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .gallery-card {
+    position: relative !important;
+    width: 100%;
+    height: 260px;
+    transform: none !important;
+  }
+}
+@media (max-width: 768px) {
+  .gallery-stack {
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+  }
+
+  .gallery-card {
+    position: relative !important;
+    width: 100%;
+    height: 200px;
+    transform: none !important;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.35);
+  }
+}
+@media (hover: none) {
+  .gallery-card:hover {
+    transform: none;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.4);
+  }
+
+  .gallery-card:hover img {
+    transform: none;
+  }
+}
+@media (max-width: 576px) {
+  .category-pill {
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    margin: 4px;
+  }
+}
+.mobile-menu {
+  max-width: 92vw;
+  right: 10px;
+}
+@media (max-width: 576px) {
+  .gallery-title {
+    font-size: 1.6rem;
+  }
+
+  .text-center p {
+    font-size: 0.9rem;
+  }
+}
+/* ================= NAVBAR RESPONSIVE FIX ================= */
+@media (max-width: 992px) {
+  .nav-links {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: block;
+    font-size: 1.6rem;
+  }
+
+  .navbar {
+    padding: 14px 18px;
+  }
+
+  .logo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .brand {
+    font-size: 1.25rem;
+  }
+
+  .mobile-menu {
+    width: 220px;
+    right: 16px;
+    top: 78px;
+    z-index: 9999;
+  }
+}
+/* ================= GALLERY MOBILE FIX ================= */
+@media (max-width: 768px) {
+  .gallery-wrapper {
+    margin: 30px 0;
+    padding: 0 12px;
+  }
+
+  .gallery-stack {
+    width: 100%;
+  }
+}
+/* ================= CATEGORY PILLS MOBILE ================= */
+@media (max-width: 576px) {
+  .category-pill {
+    padding: 7px 14px;
+    font-size: 0.85rem;
+    margin: 5px;
+    min-width: 90px;
+    text-align: center;
+  }
+}
+/* ================= SMALL PHONE FIX ================= */
+@media (max-width: 420px) {
+  .gallery-card {
+    height: 180px;
+  }
+}
+/* ================= FOOTER MOBILE ================= */
+@media (max-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 28px;
+  }
+
+  .footer-logo {
+    margin: 0 auto;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+}
+/* ===== REMOVE UNDERLINE FROM NAVBAR LINKS ===== */
+.nav-links a,
+.mobile-menu a {
+    text-decoration: none !important;
+}
+
+.nav-links a:hover,
+.mobile-menu a:hover {
+    text-decoration: none !important;
+}
+/* ===== REMOVE UNDERLINE FROM FOOTER LINKS ===== */
+.premium-footer a {
+    text-decoration: none !important;
+}
+
+.premium-footer a:hover {
+    text-decoration: none !important;
+}
+.nav-links a:hover,
+.mobile-menu a:hover,
+.premium-footer a:hover {
+    color: var(--gold);
+}
+
+/* ===== MODERN FEATURE CARDS ===== */
+.feature-card {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+  border-radius: 18px;
+  padding: 38px 26px;
+  border: 1px solid rgba(217, 179, 110, 0.25);
+  transition: all 0.4s ease;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    transparent,
+    rgba(217,179,110,0.15),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.feature-card:hover::before {
+  opacity: 1;
+}
+
+.feature-card:hover {
+  transform: translateY(-12px) scale(1.03);
+  box-shadow:
+    0 25px 50px rgba(0,0,0,0.6),
+    0 0 30px rgba(217,179,110,0.45);
+  border-color: var(--gold);
+}
+
+/* ICON */
+.icon-box {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 25px rgba(217,179,110,0.45);
+}
+
+.icon-box i {
+  font-size: 1.8rem;
+  color: #0b0a0b;
+}
+
+/* TEXT */
+.feature-card h5 {
+  margin-top: 10px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.feature-card p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* MOBILE */
+@media (max-width: 576px) {
+  .feature-card {
+    padding: 30px 20px;
+  }
+}
+.gallery-card {
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+}
+.gallery-card {
+  opacity: 1;
+  transform: translateY(0) scale(1) rotateY(var(--rotate, 0deg));
+}
+.gallery-card {
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+.gallery-card {
+  box-shadow: 0 6px 14px rgba(0,0,0,0.35);
+}
+
+.gallery-card:hover {
+  backdrop-filter: blur(12px);
+}
+
+
+</style>
+</head>
+
+<body>
+    <!-- NAV -->
+    <header class="navbar" role="banner">
+    <div class="nav-left">
+      <img src="logo.jpg" alt="Fun Zone logo" class="logo" />
+      <div>
+        <div class="brand">Fun Zone</div>
+        <div class="hint" style="font-size:0.82rem;color:var(--muted)">Games • Getaways • Family Fun</div>
+      </div>
+    </div>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="games.html">Games</a>
+      <a href="gallery1.html">Gallery</a>
+   <a href="FAQS.html">FAQS</a>
+     <a href="aboutus.html">About Us</a>
+      <a href="contact.html">Contact</a>
+      <a href="inhertity.html">Getaways</a>
+
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+
+      <a href="booknow.html" class="btn-primary" id="bookBtn">Book Now</a>
+
+    </nav>
+
+    <button class="nav-toggle btn-ghost" id="navToggle" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+
+         <div id="mobileMenu" class="mobile-menu" aria-hidden="true">
+      <a href="index.html">Home</a>
+      <a href="games.html">Games</a>
+      <a href="contact.html">Contact</a>
+      <a href="inhertity.html">Getaways</a>
+      <a href="booknow.html" id="mobileBook">Book Now</a>
+    </div>
+  </header>
+
+  
+    </section>
+
+<!-- 
+gallery -->
+<!-- GALLERY HEADER -->
+  <div class="text-center mt-4">
+    <h1 class="gallery-title">Our Wellness Spaces</h1>
+
+    <p class="text-light">Mind · Body · Balance</p>
+  </div>
+
+  <!-- CATEGORY FILTER -->
+  <div class="d-flex justify-content-center flex-wrap mt-3 mb-4">
+    <button class="category-pill active" data-category="Yoga">Indoor</button>
+    <button class="category-pill" data-category="Meditation">Outdoor</button>
+    <button class="category-pill" data-category="Therapy">Men</button>
+    <button class="category-pill" data-category="Fitness">Females</button>
+    <button class="category-pill" data-category="Relax">Relaxation</button>
+  </div>
+
+  <!-- GALLERY -->
+
+  <div class="container">
+  <div class="gallery-wrapper">
+    <div class="gallery-stack" id="galleryArea"></div>
+  </div>
+</div>
+<section class="container my-4">
+  <div class="row text-center g-4">
+
+    <div class="col-md-4">
+      <div class="feature-card">
+        <div class="icon-box">
+          <i class="bi bi-heart-pulse"></i>
+        </div>
+        <h5>Healthy Lifestyle</h5>
+        <p>Yoga, meditation & peaceful environments.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="feature-card">
+        <div class="icon-box">
+          <i class="bi bi-people"></i>
+        </div>
+        <h5>Family Friendly</h5>
+        <p>Safe & enjoyable spaces for all ages.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="feature-card">
+        <div class="icon-box">
+          <i class="bi bi-stars"></i>
+        </div>
+        <h5>Premium Experience</h5>
+        <p>Luxury feel with modern facilities.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+ <!-- footer -->
+    <footer class="premium-footer">
+    <div class="footer-grid">
+
+        <!-- BRAND + IMAGE + SOCIAL -->
+        <div class="footer-col">
+            <img src="logo.jpg" alt="Fun Zone Logo" class="footer-logo">
+
+            <h3>Fun Zone</h3>
+            <p>Luxury games & curated weekend trips crafted for families.</p>
+
+            <div class="social-icons">
+                <a href="https://www.facebook.com/" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                <a href="https://www.instagram.com/reels/" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                <a href="https://www.youtube.com/" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                <a href="https://x.com/" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="games.html">Games</a>
+            <a href="contact.html">Contact</a>
+            <a href="inhertity.html">Getaways</a>
+        </div>
+
+        <div class="footer-col">
+            <h3>Popular Games</h3>
+            <a href="ludodetail.html">Ludo</a>
+            <a href="badmintdetail.html">Badminton</a>
+            <a href="puzel.html">Puzzle</a>
+        </div>
+
+        <div class="footer-col">
+            <h3>Contact</h3>
+            <p>Email: info@funzone.pk</p>
+            <p>Phone: 0314-2442894</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © <span id="year"></span>  <h4 >Fun Zone 😎 </h4>
+    </div>
+</footer>
+
+
+<script>
+/* YEAR */
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* MOBILE NAV */
+const navToggle = document.getElementById("navToggle");
+const mobileMenu = document.getElementById("mobileMenu");
+
+navToggle.addEventListener("click", () => {
+  const open = navToggle.getAttribute("aria-expanded") === "true";
+  navToggle.setAttribute("aria-expanded", !open);
+  mobileMenu.style.display = open ? "none" : "block";
+});
+
+/* THEME TOGGLE */
+const themeToggle = document.getElementById("themeToggle");
+
+if (localStorage.getItem("theme") === "light") {
+  document.body.classList.add("light-theme");
+  themeToggle.textContent = "🌚";
+}
+
+themeToggle.addEventListener("click", () => {
+  document.body.classList.toggle("light-theme");
+  const isLight = document.body.classList.contains("light-theme");
+  localStorage.setItem("theme", isLight ? "light" : "dark");
+  themeToggle.textContent = isLight ? "🌚" : "🌙";
+});
+
+/* GALLERY */
+const gallery = document.getElementById("galleryArea");
+const pills = document.querySelectorAll(".category-pill");
+const layout = ["c1","c2","c3","c4","c5"];
+
+const categories = {
+  Yoga: ["in 1.jpg","in 2.jpg","in 4.jpg","in 6.jpg","in 7.jpg"],
+  Meditation: ["ou 1.jpg","ou 2.jpg","ou 4.jpg","ou 5.jpg","ou 6.jpg"],
+  Therapy: ["men 2.jpg"," men 3.jpg","men 4.jpg","men y.jpg","men x.jpg"],
+  Fitness: ["f 1.jpg","f 3.jpg","female.jpg","f 5.jpg"," f 7.jpg"],
+  Relax: ["r 6.jpg","r2.jpg","r1.jpg","r3.jpg","r4.jpg"]
+};
+
+// Function to load gallery
+function load(category) {
+  gallery.style.opacity = "0"; // fade out
+
+  setTimeout(() => {
+    gallery.innerHTML = "";
+
+    categories[category].forEach((img, i) => {
+      const div = document.createElement("div");
+      div.className = `gallery-card ${layout[i % layout.length]}`;
+      div.style.animation = `cardFade 0.5s ease forwards`;
+      div.innerHTML = `<img src="${img}" alt="${category}">`;
+      gallery.appendChild(div);
+    });
+
+    gallery.style.opacity = "1"; // fade in
+  }, 200);
+}
+
+// Initialize gallery with first category
+load("Yoga");
+
+// Add click events for category pills
+pills.forEach(pill => {
+  pill.addEventListener("click", () => {
+    pills.forEach(p => p.classList.remove("active"));
+    pill.classList.add("active");
+    load(pill.dataset.category);
+  });
+});
+document.querySelectorAll("#mobileMenu a").forEach(link => {
+  link.addEventListener("click", () => {
+    mobileMenu.style.display = "none";
+    navToggle.setAttribute("aria-expanded", "false");
+  });
+});
+div.style.animation = `cardFade 0.4s ease forwards`;
+div.innerHTML = `
+<img 
+  src="${img}" 
+  alt="${category}" 
+  loading="eager"
+  decoding="async"
+  fetchpriority="high"
+  width="250"
+  height="330"
+/>`;
+function load(category) {
+  gallery.innerHTML = "";
+
+  categories[category].forEach((img, i) => {
+    const div = document.createElement("div");
+    div.className = `gallery-card ${layout[i % layout.length]}`;
+    div.innerHTML = `
+      <img 
+        src="${img}" 
+        alt="${category}" 
+        loading="eager"
+        decoding="async"
+        width="250"
+        height="330"
+      />
+    `;
+    gallery.appendChild(div);
+  });
+}
+
+</script>
+
+
+</body>
+
+</html>

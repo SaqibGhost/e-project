@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Fun Zone – Games & Getaways</title>
+
+    <!-- Fonts -->
+       
+       <link rel="icon" type="image/x-icon" href="logo.jpg" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="nv+footer.css">
+    <meta name="theme-color" content="#0b0a0b">
+    <style>
+/* =============================
+   GLOBAL THEME VARIABLES
+============================= */
+:root {
+    --bg-main: #070607;
+    --bg-panel: rgba(255,255,255,0.04);
+    --text-main: #e8e5e0;
+    --text-muted: #a8a0a0;
+    --gold: #d9b36e;
+    --gold-soft: #f0d78b;
+    --radius: 14px;
+    --transition: 0.3s ease;
+}
+
+/* =============================
+   LIGHT THEME VARIABLES
+============================= */
+body.light-theme {
+    --bg-main: #f5f5f5;
+    --bg-panel: #ffffff;
+    --text-main: #222;
+    --text-muted: #666;
+    --gold: #b8860b;
+    --gold-soft: #d4af37;
+}
+
+/* =============================
+   BASE STYLES
+============================= */
+/* ============================= */
+/* MODERN & RESPONSIVE DESIGN */
+/* ============================= */
+
+/* ================= BODY & CONTAINER ================= */
+body {
+    font-family: "Inter", system-ui, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 15px;
+}
+
+/* MODERN HERO BANNER */
+.premium-banner {
+    position: relative;
+    height: 450px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+    cursor: pointer;
+    transition: transform 0.5s ease;
+}
+
+.premium-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 8s ease, filter 0.5s ease;
+}
+
+.premium-banner:hover img {
+    transform: scale(1.08) rotate(1deg);
+    filter: brightness(1.15);
+}
+
+.banner-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+        linear-gradient(180deg, rgba(0,0,0,0.2), rgba(0,0,0,0.7)),
+        radial-gradient(circle at top left, rgba(217,179,110,0.2), transparent 60%);
+    animation: overlayPulse 8s ease-in-out infinite alternate;
+}
+
+@keyframes overlayPulse {
+    0% { opacity: 0.85; }
+    50% { opacity: 0.9; }
+    100% { opacity: 0.85; }
+}
+
+.banner-text {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    z-index: 2;
+    color: #fff;
+    max-width: 70%;
+}
+
+.banner-text h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--gold);
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+    animation: slideUp 1s ease forwards;
+}
+
+.banner-text p {
+    font-size: 1.2rem;
+    letter-spacing: 0.5px;
+    margin-top: 6px;
+    text-shadow: 1px 1px 8px rgba(0,0,0,0.5);
+    animation: slideUp 1s ease forwards 0.3s;
+}
+
+@keyframes slideUp {
+    0% { transform: translateY(20px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Optional: floating circles for dynamic effect */
+.floating-shape {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0.6;
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(180deg); }
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+    .premium-banner { height: 320px; }
+    .banner-text h2 { font-size: 2rem; }
+    .banner-text p { font-size: 1rem; }
+}
+
+/* ================= BADGES ================= */
+/* GLOBAL CARD SPACING */
+.info-box,
+.step-box {
+    margin-bottom: 18px;   /* 👈 small clean gap */
+}
+/* PREMIUM CARD BORDER */
+.info-box,
+.step-box {
+    position: relative;
+    border-radius: 16px;
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.06),
+        rgba(255,255,255,0.02)
+    );
+    border: 1px solid rgba(217,179,110,0.35);
+    box-shadow:
+        0 18px 40px rgba(0,0,0,0.45),
+        inset 0 1px 0 rgba(255,255,255,0.15);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.badge {
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 50px;
+    margin-right: 6px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.badge:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 6px 15px rgba(217,179,110,0.4);
+}
+
+.info-box {
+    background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.1));
+    padding: 22px;
+    border-radius: var(--radius);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+}
+
+.info-box:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(217,179,110,0.5);
+    background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.15));
+}
+
+.step-box {
+    background: rgba(217,179,110,0.08);
+    border-left: 5px solid var(--gold);
+    padding: 16px 20px;
+    border-radius: 14px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.step-box:hover {
+    transform: translateX(6px);
+    box-shadow: 0 12px 30px rgba(217,179,110,0.3);
+}
+
+/* ================= BUTTONS ================= */
+#bookBtn, #mobileBook {
+    background: linear-gradient(135deg, var(--gold), var(--gold-soft));
+    color: #0b0a0b;
+    border: none;
+    border-radius: 16px;
+    padding: 12px 24px;
+    font-weight: 700;
+    font-size: 1rem;
+    box-shadow: 0 10px 30px rgba(217,179,110,0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#bookBtn:hover, #mobileBook:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 18px 45px rgba(217,179,110,0.6);
+}
+
+/* ================= VIDEO ================= */
+.ratio iframe {
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+}
+
+/* ================= FOOTER ================= */
+.premium-footer {
+    background: rgba(0,0,0,0.5);
+    color: var(--text-muted);
+    padding: 40px 20px;
+    font-size: 0.9rem;
+}
+
+body.light-theme .premium-footer {
+    background: #f5f5f5;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 992px) {
+    .banner-text h2 { font-size: 2rem; }
+    .banner-text p { font-size: 1rem; }
+}
+
+@media (max-width: 768px) {
+    .premium-banner { height: 320px; }
+    .banner-text h2 { font-size: 1.7rem; }
+    .banner-text p { font-size: 0.95rem; }
+}
+
+@media (max-width: 576px) {
+    .premium-banner { height: 250px; }
+    .banner-text { max-width: 90%; bottom: 20px; left: 15px; }
+    .banner-text h2 { font-size: 1.5rem; }
+    .banner-text p { font-size: 0.85rem; }
+    #bookBtn, #mobileBook { width: 100%; text-align: center; }
+    .step-box { font-size: 0.9rem; padding: 12px; }
+    .info-box { padding: 16px; }
+}
+
+
+
+/* Light theme fix */
+body.light-theme .banner-text p {
+    color: #fff;
+}
+
+
+
+
+
+/* =============================
+   BUTTONS
+============================= */
+#bookBtn,
+#mobileBook {
+    background: linear-gradient(135deg, var(--gold), var(--gold-soft));
+    color: #0b0a0b;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+#bookBtn:hover,
+#mobileBook:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(217,179,110,0.35);
+}
+
+/* =============================
+   THEME TOGGLE
+============================= */
+.theme-toggle {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--gold);
+    border-radius: 10px;
+    padding: 6px 10px;
+    cursor: pointer;
+}
+
+
+/* =============================
+   FOOTER FIX (DARK/LIGHT SAFE)
+============================= */
+.premium-footer {
+    background: rgba(0,0,0,0.4);
+    color: var(--text-muted);
+}
+
+body.light-theme .premium-footer {
+    background: #eee;
+}
+
+/* =============================
+   GLOBAL THEME VARIABLES
+============================= */
+:root {
+    --bg-main: #070607;
+    --bg-panel: rgba(255,255,255,0.04);
+    --text-main: #e8e5e0;
+    --text-muted: #a8a0a0;
+    --gold: #d9b36e;
+    --gold-soft: #f0d78b;
+    --radius: 14px;
+    --transition: 0.3s ease;
+}
+
+/* =============================
+   LIGHT THEME VARIABLES
+============================= */
+body.light-theme {
+    --bg-main: #f5f5f5;
+    --bg-panel: #ffffff;
+    --text-main: #222;
+    --text-muted: #666;
+    --gold: #b8860b;
+    --gold-soft: #d4af37;
+}
+
+/* =============================
+   BASE STYLES
+============================= */
+/* ============================= */
+/* MODERN & RESPONSIVE DESIGN */
+/* ============================= */
+
+/* ================= BODY & CONTAINER ================= */
+body {
+    font-family: "Inter", system-ui, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 15px;
+}
+
+/* MODERN HERO BANNER */
+.premium-banner {
+    position: relative;
+    height: 450px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+    cursor: pointer;
+    transition: transform 0.5s ease;
+}
+
+.premium-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 8s ease, filter 0.5s ease;
+}
+
+.premium-banner:hover img {
+    transform: scale(1.08) rotate(1deg);
+    filter: brightness(1.15);
+}
+
+.banner-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+        linear-gradient(180deg, rgba(0,0,0,0.2), rgba(0,0,0,0.7)),
+        radial-gradient(circle at top left, rgba(217,179,110,0.2), transparent 60%);
+    animation: overlayPulse 8s ease-in-out infinite alternate;
+}
+
+@keyframes overlayPulse {
+    0% { opacity: 0.85; }
+    50% { opacity: 0.9; }
+    100% { opacity: 0.85; }
+}
+
+.banner-text {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    z-index: 2;
+    color: #fff;
+    max-width: 70%;
+}
+
+.banner-text h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--gold);
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+    animation: slideUp 1s ease forwards;
+}
+
+.banner-text p {
+    font-size: 1.2rem;
+    letter-spacing: 0.5px;
+    margin-top: 6px;
+    text-shadow: 1px 1px 8px rgba(0,0,0,0.5);
+    animation: slideUp 1s ease forwards 0.3s;
+}
+
+@keyframes slideUp {
+    0% { transform: translateY(20px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Optional: floating circles for dynamic effect */
+.floating-shape {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0.6;
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(180deg); }
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+    .premium-banner { height: 320px; }
+    .banner-text h2 { font-size: 2rem; }
+    .banner-text p { font-size: 1rem; }
+}
+
+/* ================= BADGES ================= */
+/* GLOBAL CARD SPACING */
+.info-box,
+.step-box {
+    margin-bottom: 18px;   /* 👈 small clean gap */
+}
+/* PREMIUM CARD BORDER */
+.info-box,
+.step-box {
+    position: relative;
+    border-radius: 16px;
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.06),
+        rgba(255,255,255,0.02)
+    );
+    border: 1px solid rgba(217,179,110,0.35);
+    box-shadow:
+        0 18px 40px rgba(0,0,0,0.45),
+        inset 0 1px 0 rgba(255,255,255,0.15);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.badge {
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 50px;
+    margin-right: 6px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.badge:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 6px 15px rgba(217,179,110,0.4);
+}
+
+.info-box {
+    background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.1));
+    padding: 22px;
+    border-radius: var(--radius);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+}
+
+.info-box:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(217,179,110,0.5);
+    background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.15));
+}
+
+.step-box {
+    background: rgba(217,179,110,0.08);
+    border-left: 5px solid var(--gold);
+    padding: 16px 20px;
+    border-radius: 14px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.step-box:hover {
+    transform: translateX(6px);
+    box-shadow: 0 12px 30px rgba(217,179,110,0.3);
+}
+
+/* ================= BUTTONS ================= */
+#bookBtn, #mobileBook {
+    background: linear-gradient(135deg, var(--gold), var(--gold-soft));
+    color: #0b0a0b;
+    border: none;
+    border-radius: 16px;
+    padding: 12px 24px;
+    font-weight: 700;
+    font-size: 1rem;
+    box-shadow: 0 10px 30px rgba(217,179,110,0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#bookBtn:hover, #mobileBook:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 18px 45px rgba(217,179,110,0.6);
+}
+
+/* ================= VIDEO ================= */
+.ratio iframe {
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+}
+
+/* ================= FOOTER ================= */
+.premium-footer {
+    background: rgba(0,0,0,0.5);
+    color: var(--text-muted);
+    padding: 40px 20px;
+    font-size: 0.9rem;
+}
+
+body.light-theme .premium-footer {
+    background: #f5f5f5;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 992px) {
+    .banner-text h2 { font-size: 2rem; }
+    .banner-text p { font-size: 1rem; }
+}
+
+@media (max-width: 768px) {
+    .premium-banner { height: 320px; }
+    .banner-text h2 { font-size: 1.7rem; }
+    .banner-text p { font-size: 0.95rem; }
+}
+
+@media (max-width: 576px) {
+    .premium-banner { height: 250px; }
+    .banner-text { max-width: 90%; bottom: 20px; left: 15px; }
+    .banner-text h2 { font-size: 1.5rem; }
+    .banner-text p { font-size: 0.85rem; }
+    #bookBtn, #mobileBook { width: 100%; text-align: center; }
+    .step-box { font-size: 0.9rem; padding: 12px; }
+    .info-box { padding: 16px; }
+}
+
+
+
+/* Light theme fix */
+body.light-theme .banner-text p {
+    color: #fff;
+}
+
+
+
+
+
+/* =============================
+   BUTTONS
+============================= */
+#bookBtn,
+#mobileBook {
+    background: linear-gradient(135deg, var(--gold), var(--gold-soft));
+    color: #0b0a0b;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+#bookBtn:hover,
+#mobileBook:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(217,179,110,0.35);
+}
+
+/* =============================
+   THEME TOGGLE
+============================= */
+.theme-toggle {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--gold);
+    border-radius: 10px;
+    padding: 6px 10px;
+    cursor: pointer;
+}
+
+
+/* =============================
+   FOOTER FIX (DARK/LIGHT SAFE)
+============================= */
+.premium-footer {
+    background: rgba(0,0,0,0.4);
+    color: var(--text-muted);
+}
+
+body.light-theme .premium-footer {
+    background: #eee;
+}
+/* ===== REMOVE UNDERLINE FROM FOOTER LINKS ===== */
+.premium-footer a {
+    text-decoration: none !important;
+}
+
+.premium-footer a:hover {
+    text-decoration: none !important;
+}
+.nav-links a:hover,
+.mobile-menu a:hover,
+.premium-footer a:hover {
+    color: var(--gold);
+}
+/* ===== REMOVE UNDERLINE FROM NAVBAR LINKS ===== */
+.nav-links a,
+.mobile-menu a {
+    text-decoration: none !important;
+}
+
+.nav-links a:hover,
+.mobile-menu a:hover {
+    text-decoration: none !important;
+}
+@keyframes pulseGlow {
+    0% { box-shadow: 0 0 0 rgba(217,179,110,0.0); }
+    50% { box-shadow: 0 0 25px rgba(217,179,110,0.5); }
+    100% { box-shadow: 0 0 0 rgba(217,179,110,0.0); }
+}
+
+.ultra-download-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 30px;
+    border-radius: 60px;
+    text-decoration: none;
+    background: linear-gradient(
+        135deg,
+        var(--gold),
+        var(--gold-soft)
+    );
+    color: #0b0a0b;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    box-shadow:
+        0 20px 45px rgba(217,179,110,0.45),
+        inset 0 2px 0 rgba(255,255,255,0.7);
+    transition: all 0.35s ease;
+    overflow: hidden;
+}
+
+/* glass shine layer */
+.ultra-download-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        120deg,
+        transparent 30%,
+        rgba(255,255,255,0.5),
+        transparent 70%
+    );
+    transform: translateX(-100%);
+    transition: transform 0.8s ease;
+}
+
+/* icon bubble */
+.btn-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.35);
+    display: grid;
+    place-items: center;
+    font-size: 1.2rem;
+    box-shadow: inset 0 1px 2px rgba(255,255,255,0.6);
+}
+
+/* text styling */
+.btn-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.1;
+}
+
+.btn-text small {
+    font-size: 0.75rem;
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+/* hover effects */
+.ultra-download-btn:hover {
+    transform: translateY(-6px) scale(1.05);
+    box-shadow:
+        0 30px 70px rgba(217,179,110,0.7),
+        inset 0 2px 0 rgba(255,255,255,0.8);
+}
+
+.ultra-download-btn:hover::before {
+    transform: translateX(100%);
+}
+
+/* active */
+.ultra-download-btn:active {
+    transform: scale(0.98);
+}
+
+/* mobile */
+@media (max-width: 576px) {
+    .ultra-download-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+.mobile-menu {
+    display: none;
+    flex-direction: column;
+    gap: 15px;
+    background: var(--bg-main);
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.mobile-menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    font-size: 1.8rem;
+    color: var(--gold);
+}
+
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .mobile-menu-toggle { display: block; }
+}
+@media (max-width: 400px) {
+    .banner-text h2 { font-size: 1.3rem; }
+    .banner-text p { font-size: 0.75rem; }
+    .banner-text { bottom: 15px; left: 10px; max-width: 95%; }
+}
+@media (max-width: 768px) {
+    .row > .col-md-4 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+@media (max-width: 576px) {
+    .ratio iframe { width: 100%; height: auto; }
+}
+@media (max-width: 576px) {
+    .ultra-download-btn { width: 100%; justify-content: center; }
+}
+@media (max-width: 768px) {
+  .premium-footer .footer-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 2rem; /* spacing between columns */
+  }
+
+  .premium-footer .footer-col {
+    width: 100%;
+  }
+
+  .premium-footer .social-icons {
+    justify-content: center; /* center social icons */
+  }
+
+  .premium-footer .footer-bottom {
+    text-align: center;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .premium-footer .footer-bottom h4 {
+    margin: 0;
+  }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="navbar" role="banner">
+    <div class="nav-left">
+        <img src="logo.jpg" alt="Fun Zone logo" class="logo" />
+        <div>
+            <div class="brand">Fun Zone</div>
+            <div class="hint">Games • Getaways • Family Fun</div>
+        </div>
+    </div>
+
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="games.html">Games</a>
+        <a href="gallery1.html">Gallery</a>
+        <a href="FAQS.html">FAQS</a>
+          <a href="aboutus.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="inhertity.html">Getaways</a>
+
+        <button class="theme-toggle" id="themeToggle">🌙</button>
+        <a href="booknow.html" class="btn-primary" id="bookBtn">Book Now</a>
+    </nav>
+    <!-- inside header -->
+<button class="mobile-menu-toggle" id="mobileMenuToggle">
+    <i class="bi bi-list"></i>
+</button>
+     <div id="mobileMenu" class="mobile-menu" aria-hidden="true">
+      <a href="index.html">Home</a>
+      <a href="games.html">Games</a>
+      <a href="contact.html">Contact</a>
+      <a href="inhertity.html">Getaways</a>
+      <a href="booknow.html" id="mobileBook">Book Now</a>
+    </div>
+
+</header>
+
+<!-- ================= BANNER ================= -->
+<div class="premium-banner">
+    <img src="fri.jpg" alt="Frisbee Banner">
+    <div class="banner-overlay"></div>
+    <div class="banner-text">
+        <h2>Frisbee</h2>
+        <p>Fun • Agility • Teamwork</p>
+    </div>
+</div>
+
+<!-- ================= TITLE + BADGES ================= -->
+<div class="container mt-4">
+    <h1 class="fw-bold">Frisbee</h1>
+
+    <span class="badge bg-success me-1">Outdoor</span>
+    <span class="badge bg-primary me-1">Team Sport</span>
+    <span class="badge bg-warning text-dark me-1">All Ages</span>
+</div>
+
+<!-- ================= DESCRIPTION ================= -->
+<div class="container mt-4">
+    <div class="info-box">
+        <h4 class="section-title">Description</h4>
+        <p>
+            Frisbee is a flying disc game played individually or in teams. 
+            Players throw and catch a disc to score points by reaching the opponent's end zone (Ultimate Frisbee) or other game objectives. 
+            It improves hand-eye coordination, agility, and teamwork while being highly enjoyable.
+        </p>
+    </div>
+</div>
+
+<!-- ================= DETAILS ================= -->
+<div class="container">
+    <div class="row">
+
+        <div class="col-md-4">
+            <div class="info-box">
+                <h5 class="fw-bold text-success"><i class="bi bi-people-fill"></i> Players</h5>
+                <p>2 – 7 per team (depends on format)</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="info-box">
+                <h5 class="fw-bold text-success"><i class="bi bi-clock-fill"></i> Duration</h5>
+                <p>20 – 60 Minutes</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="info-box">
+                <h5 class="fw-bold text-success"><i class="bi bi-tools"></i> Equipment</h5>
+                <p>Frisbee Disc, Open Field</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ================= RULES ================= -->
+<div class="container">
+    <div class="info-box">
+        <h4 class="section-title">Basic Rules</h4>
+        <ul>
+            <li>Players must pass the Frisbee by throwing it; running with it is not allowed in Ultimate Frisbee.</li>
+            <li>Points are scored when the disc is caught in the opponent's end zone.</li>
+            <li>Interceptions or drops cause turnover.</li>
+            <li>Fouls are called for physical contact.</li>
+            <li>Games are usually played to a set number of points or time limit.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ================= HOW TO PLAY ================= -->
+<div class="container">
+    <div class="info-box">
+        <h4 class="section-title">How to Play</h4>
+
+        <div class="step-box"><strong>Step 1:</strong> Divide players into two teams.</div>
+        <div class="step-box"><strong>Step 2:</strong> Start with a throw-off from one team.</div>
+        <div class="step-box"><strong>Step 3:</strong> Pass the Frisbee among teammates to move downfield.</div>
+        <div class="step-box"><strong>Step 4:</strong> Catch the disc in the opponent’s end zone to score.</div>
+        <div class="step-box"><strong>Step 5:</strong> Game ends when a team reaches the target score or time expires.</div>
+    </div>
+</div>
+
+<!-- ================= VIDEO ================= -->
+<div class="container">
+    <div class="info-box">
+        <h4 class="section-title">Video Guide</h4>
+
+        <div class="ratio ratio-16x9">
+            <iframe
+                src="https://www.youtube.com/embed/1UIhKZCPMYM"
+                title="Frisbee Basics Tutorial"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</div>
+<!-- dawanload -->
+<div class="container text-center my-5">
+    <a href="🏆 Fun Zone Game Guide.docx" download class="ultra-download-btn">
+        <span class="btn-icon">
+            <i class="bi bi-download"></i>
+        </span>
+        <span class="btn-text">
+            Download Frisbhe Guide
+            <small>PDF • Premium Content</small>
+        </span>
+    </a>
+</div>
+<!-- ================= FOOTER ================= -->
+    <footer class="premium-footer">
+    <div class="footer-grid">
+
+        <!-- BRAND + IMAGE + SOCIAL -->
+        <div class="footer-col">
+            <img src="logo.jpg" alt="Fun Zone Logo" class="footer-logo">
+
+            <h3>Fun Zone</h3>
+            <p>Luxury games & curated weekend trips crafted for families.</p>
+
+            <div class="social-icons">
+                <a href="https://www.facebook.com/" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                <a href="https://www.instagram.com/reels/" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                <a href="https://www.youtube.com/" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                <a href="https://x.com/" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="games.html">Games</a>
+            <a href="contact.html">Contact</a>
+            <a href="inhertity.html">Getaways</a>
+        </div>
+
+        <div class="footer-col">
+            <h3>Popular Games</h3>
+            <a href="ludodetail.html">Ludo</a>
+            <a href="badmintdetail.html">Badminton</a>
+            <a href="puzel.html">Puzzle</a>
+        </div>
+
+        <div class="footer-col">
+            <h3>Contact</h3>
+            <p>Email: info@funzone.pk</p>
+            <p>Phone: 0314-2442894</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © <span id="year"></span>  <h4 >Fun Zone 😎 </h4>
+    </div>
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const themeToggle = document.getElementById("themeToggle");
+if (localStorage.getItem("theme") === "light") {
+    document.body.classList.add("light-theme");
+}
+themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("light-theme");
+});
+const mobileToggle = document.getElementById("mobileMenuToggle");
+const mobileMenu = document.getElementById("mobileMenu");
+
+mobileToggle.addEventListener("click", () => {
+    mobileMenu.style.display = mobileMenu.style.display === "flex" ? "none" : "flex";
+});
+
+</script>
+
+</body>
+
+
+
+</html>
+
+

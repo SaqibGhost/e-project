@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact – Fun Zone</title>
+
+  <link rel="icon" type="image/x-icon" href="logo.jpg" />
+  <!-- Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="nv+footer.css">
+
+
+  <style>
+    /* ———————————  THEME  ——————————— */
+    :root {
+      --bg-900: #070607;
+      --panel: rgba(255, 255, 255, 0.04);
+      --muted: #a8a0a0;
+      --gold: #d9b36e;
+      --gold-2: #f0d78b;
+      --radius: 14px;
+    }
+
+    body {
+      background: var(--bg-900);
+      font-family: Inter, system-ui;
+      color: #e8e5e0;
+      margin: 0;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 28px;
+      position: sticky;
+      top: 12px;
+      z-index: 40;
+      margin: 12px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      box-shadow: 0 8px 28px rgba(2, 2, 2, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(8px) saturate(1.05);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      object-fit: cover;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .brand {
+      font-family: "Playfair Display", serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.6px;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.7);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-links a {
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-2));
+      color: #0b0a0b;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(217, 179, 110, 0.12), 0 2px 6px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .btn-ghost {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      background: transparent;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .btn-ghost:hover {
+      color: #fff;
+      transform: translateY(-3px)
+    }
+
+    /* Hamburger (mobile) */
+    .nav-toggle {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font-size: 1.1rem
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 72px 16px auto auto;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+      padding: 12px;
+      border-radius: 12px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.7)
+    }
+
+    .mobile-menu a {
+      display: block;
+      padding: 10px 12px;
+      color: var(--muted);
+      border-radius: 8px
+    }
+
+    .mobile-menu a:hover {
+      color: #fff
+    }
+
+    #themeToggle {
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--gold);
+    }
+
+    /* LIGHT THEME */
+    .light-theme {
+      --bg-900: #f8e6bf;
+      color: #222;
+    }
+
+    .light-theme body {
+      background: #f8e6bf;
+    }
+
+    .light-theme .brand {
+      color: #b8860b;
+    }
+
+    .light-theme .navbar {
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    .light-theme .contact-info p {
+      color: #222;
+    }
+
+
+    /* CONTACT CARD */
+    .contact-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+      border-radius: 18px;
+      padding: 40px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+      animation: slideUp .9s ease;
+    }
+
+    /* FORM GROUP */
+    .form-group {
+      position: relative;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 14px;
+      padding: 18px 16px 10px;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+
+    /* FLOATING LABEL */
+    .form-group label {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #aaa;
+      font-size: 0.85rem;
+      pointer-events: none;
+      transition: 0.3s ease;
+    }
+
+    .form-group input:focus+label,
+    .form-group textarea:focus+label,
+    .form-group input:not(:placeholder-shown)+label,
+    .form-group textarea:not(:placeholder-shown)+label {
+      top: 6px;
+      font-size: 0.7rem;
+      color: var(--gold);
+    }
+
+    /* INPUT FOCUS */
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 22px rgba(217, 179, 110, .45);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* BUTTON */
+    .contact-card button {
+      font-weight: 700;
+      border-radius: 14px;
+      box-shadow: 0 14px 35px rgba(60, 179, 113, .45);
+    }
+
+    /* CONTACT ICON */
+    .contact-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(60, 179, 113, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: #3CB371;
+      margin-right: 15px;
+    }
+
+
+    /* ANIMATION */
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .map-container {
+      height: 100%;
+      min-height: 420px;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, .55);
+      position: relative;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: grayscale(10%) contrast(1.05);
+      transition: 0.4s ease;
+    }
+
+    .map-container iframe:hover {
+      transform: scale(1.05);
+      filter: grayscale(0%) contrast(1.1);
+    }
+
+    /* SUCCESS TOAST – PREMIUM */
+    .toast-success {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: linear-gradient(135deg,
+          rgba(60, 179, 113, 0.95),
+          rgba(46, 139, 87, 0.95));
+      backdrop-filter: blur(12px);
+      color: #fff;
+      padding: 18px 22px;
+      border-radius: 16px;
+      box-shadow:
+        0 25px 50px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transform: translateY(120px) scale(0.9);
+      opacity: 0;
+      transition: all 0.45s cubic-bezier(.4, 0, .2, 1);
+      z-index: 9999;
+    }
+
+    /* ICON STYLE */
+    .toast-success i {
+      font-size: 1.6rem;
+      color: #eafff3;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .3));
+    }
+
+    /* SHOW ANIMATION */
+    .toast-success.show {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    .whatsapp-float{
+  position: fixed;
+  bottom: 28px;
+  left: 28px;
+  width: 58px;
+  height: 58px;
+  background: #25D366;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  z-index: 9999;
+  box-shadow: 0 15px 40px rgba(37,211,102,.45);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.whatsapp-float:hover{
+  transform: scale(1.1);
+  box-shadow: 0 20px 50px rgba(37,211,102,.6);
+}
+.whatsapp-center {
+  display: flex;
+  justify-content: center;
+  margin: 30px 0;
+}
+
+.whatsapp-btn {
+  background: linear-gradient(135deg, #25D366, #1ebe57);
+  color: #fff;
+  padding: 14px 28px;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  max-width: 320px; /* medium width */
+  width: 100%;
+  justify-content: center;
+}
+
+.whatsapp-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 35px rgba(37, 211, 102, 0.5);
+}
+/* ================= NAVBAR MOBILE FIX ================= */
+@media (max-width: 992px) {
+  .nav-links {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: block;
+    font-size: 1.6rem;
+  }
+
+  .navbar {
+    padding: 14px 18px;
+  }
+
+  .logo {
+    width: 50px;
+    height: 50px;
+  }
+
+  .brand {
+    font-size: 1.3rem;
+  }
+
+  .mobile-menu {
+    width: 220px;
+    right: 16px;
+    top: 80px;
+    z-index: 9999;
+  }
+}
+/* ================= CONTACT FORM MOBILE ================= */
+@media (max-width: 768px) {
+  .contact-card {
+    padding: 24px;
+  }
+
+  .contact-card h3 {
+    text-align: center;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    font-size: 0.9rem;
+    padding: 16px 14px 8px;
+  }
+
+  .contact-card button {
+    font-size: 0.95rem;
+  }
+}
+/* ================= MAP MOBILE FIX ================= */
+@media (max-width: 768px) {
+  .map-container {
+    min-height: 280px;
+    margin-top: 20px;
+  }
+
+  .map-container iframe:hover {
+    transform: none;
+  }
+}
+/* ================= WHATSAPP MOBILE ================= */
+@media (max-width: 576px) {
+  .whatsapp-float {
+    width: 50px;
+    height: 50px;
+    font-size: 26px;
+    bottom: 18px;
+    left: 18px;
+  }
+
+  .whatsapp-btn {
+    font-size: 1rem;
+    padding: 12px 20px;
+  }
+}
+/* ================= FOOTER MOBILE ================= */
+@media (max-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 30px;
+  }
+
+  .footer-logo {
+    margin: 0 auto;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <header class="navbar" role="banner">
+    <div class="nav-left">
+      <img src="logo.jpg" alt="Fun Zone logo" class="logo" />
+      <div>
+        <div class="brand">Fun Zone</div>
+        <div class="hint" style="font-size:0.82rem;color:var(--muted)">Games • Getaways • Family Fun</div>
+      </div>
+    </div>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="games.html">Games</a>
+      <a href="gallery1.html">Gallery</a>
+   <a href="FAQS.html">FAQS</a>
+     <a href="aboutus.html">About Us</a>
+      <a href="contact.html">Contact</a>
+      <a href="inhertity.html">Getaways</a>
+
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+
+      <a href="booknow.html" class="btn-primary" id="bookBtn">Book Now</a>
+
+    </nav>
+
+    <button class="nav-toggle btn-ghost" id="navToggle" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+
+      <div id="mobileMenu" class="mobile-menu" aria-hidden="true">
+      <a href="index.html">Home</a>
+      <a href="games.html">Games</a>
+      <a href="contact.html">Contact</a>
+      <a href="inhertity.html">Getaways</a>
+      <a href="booknow.html" id="mobileBook">Book Now</a>
+    </div>
+  </header>
+
+  <!-- CONTACT -->
+  <main class="container my-5">
+    <div class="row g-5 align-items-stretch">
+
+      <!-- CONTACT FORM -->
+      <div class="col-lg-6">
+        <div class="contact-card h-100">
+
+          <h3 class="mb-4">Get in Touch</h3>
+
+          <form id="contactForm">
+            <div class="form-group mb-3">
+              <input type="text" required placeholder=" ">
+              <label>Full Name</label>
+            </div>
+
+            <div class="form-group mb-3">
+              <input type="email" required placeholder=" ">
+              <label>Email Address</label>
+            </div>
+
+            <div class="form-group mb-4">
+              <textarea rows="4" required placeholder=" "></textarea>
+              <label>Your Message</label>
+            </div>
+
+            <button class="btn btn-success w-100 py-2">
+              <i class="bi bi-send"></i> Send Message
+            </button>
+          </form>
+
+        </div>
+      </div>
+
+      <!-- MAP -->
+      <div class="col-lg-6">
+        <div class="map-container h-100">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3607.8996716473926!2d68.48434926060929!3d25.273960227568413!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x394c6c8e6edc85dd%3A0x49603d91e865fafb!2sNooriabad%2C%20Pakistan!5e0!3m2!1sen!2s!4v1766184312025!5m2!1sen!2s"
+            width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+
+    </div>
+  </main>
+<div class="whatsapp-center">
+  <a href="https://wa.me/923142442894?text=Hello%20Fun%20Zone,%20I%20want%20to%20get%20details"
+     target="_blank"
+     class="whatsapp-btn">
+     <i class="bi bi-whatsapp"></i> Chat on WhatsApp
+  </a>
+</div>
+
+
+  <div id="successToast" class="toast-success">
+    <i class="bi bi-check-circle-fill"></i>
+    <div>
+      <strong>Success!</strong><br>
+      Message sent successfully
+    </div>
+  </div>
+
+
+    <footer class="premium-footer">
+    <div class="footer-grid">
+
+        <!-- BRAND + IMAGE + SOCIAL -->
+        <div class="footer-col">
+            <img src="logo.jpg" alt="Fun Zone Logo" class="footer-logo">
+
+            <h3>Fun Zone</h3>
+            <p>Luxury games & curated weekend trips crafted for families.</p>
+
+            <div class="social-icons">
+                <a href="https://www.facebook.com/" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                <a href="https://www.instagram.com/reels/" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                <a href="https://www.youtube.com/" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                <a href="https://x.com/" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="games.html">Games</a>
+            <a href="contact.html">Contact</a>
+            <a href="inhertity.html">Getaways</a>
+        </div>
+
+        <div class="footer-col">
+            <h3>Popular Games</h3>
+            <a href="ludodetail.html">Ludo</a>
+            <a href="badmintdetail.html">Badminton</a>
+            <a href="puzel.html">Puzzle</a>
+        </div>
+
+        <div class="footer-col">
+            <h3>Contact</h3>
+            <p>Email: info@funzone.pk</p>
+            <p>Phone: 0314-2442894</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © <span id="year"></span>  <h4 >Fun Zone 😎 </h4>
+    </div>
+</footer>
+  </centre>
+
+
+  <script>
+    // Theme toggle
+    const themeToggle = document.getElementById("themeToggle");
+
+    /* Load saved theme instantly */
+    if (localStorage.getItem("theme") === "light") {
+      document.body.classList.add("light-theme");
+      themeToggle.textContent = "🌚";
+    }
+
+    /* Toggle theme */
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("light-theme");
+
+      if (document.body.classList.contains("light-theme")) {
+        localStorage.setItem("theme", "light");
+        themeToggle.textContent = "🌚";
+      } else {
+        localStorage.setItem("theme", "dark");
+        themeToggle.textContent = "🌙";
+      }
+    });
+
+    // Year update
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile nav toggle
+    const navToggle = document.getElementById('navToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    navToggle.addEventListener('click', function () {
+      const expanded = this.getAttribute('aria-expanded') === 'true';
+      this.setAttribute('aria-expanded', String(!expanded));
+      if (!expanded) {
+        mobileMenu.style.display = 'block';
+        mobileMenu.setAttribute('aria-hidden', 'false');
+      } else {
+        mobileMenu.style.display = 'none';
+        mobileMenu.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    // Close mobile menu with Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        mobileMenu.style.display = 'none';
+        mobileMenu.setAttribute('aria-hidden', 'true');
+        navToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Book Now button
+    document.getElementById('bookBtn').addEventListener('click', () => {
+      window.location = 'contact.html#book';
+    });
+
+    // Hide mobile menu on resize to desktop
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 920) {
+        mobileMenu.style.display = 'none';
+        mobileMenu.setAttribute('aria-hidden', 'true');
+        navToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const toast = document.getElementById('successToast');
+      toast.classList.add('show');
+
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+
+      this.reset();
+    });
+
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 2600);
+document.querySelectorAll("#mobileMenu a").forEach(link => {
+  link.addEventListener("click", () => {
+    mobileMenu.style.display = "none";
+    mobileMenu.setAttribute("aria-hidden", "true");
+    navToggle.setAttribute("aria-expanded", "false");
+  });
+});
+
+  </script>
+
+</body>
+
+</html>

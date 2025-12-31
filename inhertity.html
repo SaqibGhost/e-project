@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Picnic Itinerary - Picnic Fun Hub</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="nv+footer.css">
+  <meta name="theme-color" content="#0b0a0b">
+  <link rel="icon" type="image/x-icon" href="logo.jpg" />
+
+  <style>
+    :root {
+  --bg-dark: #070607;
+  --bg-light: #f7f7f7;
+  --text-dark: #e8e5e0;
+  --text-light: #333;
+  --gold: #d9b36e;
+  --muted: #a8a0a0;
+  --card-dark: #0b0a0b;
+  --card-light: #ffffff;
+  --transition: 0.3s ease;
+}
+.nav-links a {
+    text-decoration: none; /* underline remove kar dega */
+    color: inherit; /* optional: text ka color parent se le */
+}
+body {
+  font-family: "Poppins", sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-dark);
+  transition: var(--transition);
+}
+
+body.light-theme {
+  background: var(--bg-light);
+  color: var(--text-light);
+}
+
+    /* ====== MODERN & RESPONSIVE STYLES ====== */
+    /* Page Banner */
+    .page-banner {
+      background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.5)),
+        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') center/cover no-repeat;
+      padding: 120px 1rem;
+      text-align: center;
+      font-size: 3rem;
+      font-weight: 700;
+      color: #fff;
+      border-radius: 0 0 20px 20px;
+      box-shadow: inset 0 -20px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    @media (max-width: 768px) {
+      .page-banner {
+        font-size: 2rem;
+        padding: 100px 1rem;
+      }
+    }
+
+    /* Timeline Modern */
+    .timeline {
+      position: relative;
+      margin: 3rem 0;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 10px;
+      top: 0;
+      width: 4px;
+      height: 100%;
+      background: #3CB371;
+      border-radius: 2px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+      padding-left: 2rem;
+      transition: transform 0.3s ease;
+    }
+
+    .timeline-item:hover {
+      transform: translateY(-5px);
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -12px;
+      top: 10px;
+      width: 20px;
+      height: 20px;
+      background: #3CB371;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .timeline-box {
+      background: var(--card-dark);
+      padding: 1.2rem 1.5rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    body.light-theme .timeline-box {
+      background: var(--card-light);
+    }
+
+    .timeline-box h5 {
+      color: #3CB371;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+    }
+
+    .timeline-box p {
+      margin: 0;
+      line-height: 1.6;
+      color: var(--text-dark);
+    }
+
+    body.light-theme .timeline-box p {
+      color: var(--text-light);
+    }
+
+    /* Book Button Modern */
+    #bookBtn,
+    #mobileBook {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem 1.4rem;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      background: linear-gradient(135deg, #d9b36e, #f0d78b);
+      border: none;
+      cursor: pointer;
+      transition: all 0.35s ease;
+      box-shadow: 0 10px 25px rgba(217, 179, 110, 0.25);
+    }
+
+    #bookBtn:hover,
+    #mobileBook:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 18px 40px rgba(217, 179, 110, 0.35);
+    }
+
+    body.light-theme #bookBtn,
+    body.light-theme #mobileBook {
+      background: linear-gradient(135deg, #cfa23a, #f3d27a);
+      color: #2b1b00;
+    }
+
+    /* Responsive Timeline */
+    @media (max-width: 768px) {
+      .timeline {
+        padding-left: 1rem;
+      }
+
+      .timeline::before {
+        left: 0;
+      }
+
+      .timeline-item {
+        padding-left: 1.5rem;
+      }
+
+      .timeline-item::before {
+        left: -10px;
+      }
+
+      .timeline-box {
+        padding: 1rem;
+      }
+    }
+    .theme-toggle {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--gold);
+  cursor: pointer;
+  font-weight: 700;
+  transition: var(--transition);
+}
+
+.theme-toggle:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(217, 179, 110, 0.08);
+}
+/* MODERN & PREMIUM BANNER */
+.page-banner {
+  position: relative;
+  height: 450px;
+  border-radius: 0 0 30px 30px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: url('picgetway.jpg') center/cover no-repeat;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+  transition: transform 8s ease;
+}
+
+.page-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  filter: brightness(0.65);
+  transform: scale(1);
+  transition: transform 10s ease;
+  z-index: 0;
+}
+
+.page-banner:hover::before {
+  transform: scale(1.1);
+}
+
+/* Gradient overlay + shimmer effect */
+.banner-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 1rem;
+  color: #fff;
+  background: linear-gradient(
+    180deg,
+    rgba(0,0,0,0.2) 0%,
+    rgba(0,0,0,0.6) 100%
+  );
+}
+
+/* Text animations */
+.banner-title {
+  font-size: 3rem;
+  font-weight: 700;
+  margin: 0;
+  text-shadow: 2px 2px 12px rgba(0,0,0,0.5);
+  transform: translateY(-30px);
+  opacity: 0;
+  animation: slideDown 1s ease forwards 0.3s;
+}
+
+.banner-subtitle {
+  font-size: 1.3rem;
+  margin-top: 0.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slideUp 1s ease forwards 0.8s;
+}
+
+/* Optional: floating animated gold shapes for luxury effect */
+.page-banner .floating-shape {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0.6;
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Animations */
+@keyframes slideDown {
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes slideUp {
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(180deg); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .page-banner {
+    height: 300px;
+  }
+  .banner-title { font-size: 2rem; }
+  .banner-subtitle { font-size: 1rem; }
+}
+
+/* Zoom effect on background image */
+.page-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  background-size: cover;
+  filter: brightness(0.7);
+  transform: scale(1);
+  transition: transform 10s ease;
+  z-index: -1;
+}
+.page-banner:hover::before {
+  transform: scale(1.1);
+}
+
+/* Animations */
+@keyframes slideDown {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+@media (max-width: 768px) {
+  .banner-title {
+    font-size: 2rem;
+  }
+  .banner-subtitle {
+    font-size: 1rem;
+  }
+  .page-banner {
+    height: 300px;
+  }
+}
+/* ===== MODERN GLASS UI ===== */
+.glass {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+body.light-theme .glass {
+  background: rgba(255,255,255,0.9);
+}
+
+/* SECTION TITLE */
+.section-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.section-sub {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 3rem;
+  color: var(--muted);
+}
+
+/* TIMELINE ICON */
+.timeline-icon {
+  font-size: 1.4rem;
+  color: #fff;
+  background: linear-gradient(135deg,#3CB371,#2e8b57);
+  padding: 10px;
+  border-radius: 50%;
+  margin-bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* INFO CARDS */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 1.5rem;
+}
+
+.info-card {
+  padding: 1.5rem;
+  text-align: center;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.info-card i {
+  font-size: 2rem;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+.info-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0,0,0,.3);
+}
+
+/* HIGHLIGHTS */
+.highlight {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.highlight i {
+  color: var(--gold);
+  font-size: 1.2rem;
+}
+
+.floating-cta {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 999;
+  padding: 15px 26px;
+  border-radius: 40px;
+  background: linear-gradient(135deg,#d9b36e,#f7dfa1);
+  color: #2b1b00;
+  font-weight: 800;
+  letter-spacing: .5px;
+  box-shadow: 0 20px 50px rgba(217,179,110,.5);
+  animation: pulse 2.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+@media (max-width: 768px) {
+  .floating-cta {
+    bottom: 15px;
+    right: 15px;
+    padding: 12px 20px;
+    font-size: 0.9rem;
+  }
+}
+/* ================= NAVBAR RESPONSIVE ================= */
+@media (max-width: 992px) {
+  .nav-links {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: block;
+    font-size: 1.6rem;
+  }
+
+  .navbar {
+    padding: 14px 18px;
+  }
+
+  .logo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .brand {
+    font-size: 1.3rem;
+  }
+
+  .mobile-menu {
+    width: 220px;
+    right: 16px;
+    top: 80px;
+    z-index: 9999;
+  }
+}
+/* ================= BANNER MOBILE ================= */
+@media (max-width: 768px) {
+  .page-banner {
+    height: 280px;
+    border-radius: 0 0 20px 20px;
+  }
+
+  .banner-title {
+    font-size: 2rem;
+  }
+
+  .banner-subtitle {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-banner {
+    height: 230px;
+  }
+
+  .banner-title {
+    font-size: 1.6rem;
+  }
+}
+/* ================= TIMELINE MOBILE ================= */
+@media (max-width: 768px) {
+  .timeline {
+    padding-left: 1rem;
+  }
+
+  .timeline::before {
+    left: 6px;
+  }
+
+  .timeline-item {
+    padding-left: 1.5rem;
+  }
+
+  .timeline-item::before {
+    left: -8px;
+  }
+
+  .timeline-box h5 {
+    font-size: 1.05rem;
+  }
+
+  .timeline-box p {
+    font-size: 0.9rem;
+  }
+}
+/* ================= INFO GRID MOBILE ================= */
+@media (max-width: 576px) {
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .info-card {
+    padding: 1.2rem;
+  }
+}
+/* ================= FLOATING CTA MOBILE ================= */
+@media (max-width: 576px) {
+  .floating-cta {
+    padding: 10px 18px;
+    font-size: 0.9rem;
+    bottom: 14px;
+    right: 14px;
+  }
+}
+.premium-footer a {
+    text-decoration: none !important;
+}
+/* MOBILE FOOTER CENTERING */
+@media (max-width: 768px) {
+  .premium-footer .footer-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 2rem; /* spacing between columns */
+  }
+
+  .premium-footer .footer-col {
+    width: 100%;
+  }
+
+  .premium-footer .social-icons {
+    justify-content: center; /* center social icons */
+  }
+
+  .premium-footer .footer-bottom {
+    text-align: center;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .premium-footer .footer-bottom h4 {
+    margin: 0;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+
+
+
+  <header class="navbar" role="banner">
+    <div class="nav-left">
+      <img src="logo.jpg" alt="Fun Zone logo" class="logo" />
+      <div>
+        <div class="brand">Fun Zone</div>
+        <div class="hint" style="font-size:0.82rem;color:var(--muted)">Games • Getaways • Family Fun</div>
+      </div>
+    </div>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="games.html">Games</a>
+      <a href="gallery1.html">Gallery</a>
+   <a href="FAQS.html">FAQS</a>
+     <a href="aboutus.html">About Us</a>
+      <a href="contact.html">Contact</a>
+      <a href="inhertity.html">Getaways</a>
+
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+
+      <a href="booknow.html" class="btn-primary" id="bookBtn">Book Now</a>
+
+    </nav>
+
+    <button class="nav-toggle btn-ghost" id="navToggle" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+
+    <div id="mobileMenu" class="mobile-menu" aria-hidden="true">
+      <a href="index.html">Home</a>
+      <a href="games.html">Games</a>
+      <a href="contact.html">Contact</a>
+      <a href="inhertity.html">Getaways</a>
+      <a href="booknow.html" id="mobileBook">Book Now</a>
+    </div>
+  </header>
+
+<div class="page-banner">
+  <div class="banner-overlay">
+    <h1 class="banner-title">Picnic Itinerary</h1>
+    <p class="banner-subtitle">A fun-filled day for families & friends!</p>
+  </div>
+  <!-- Optional floating shapes -->
+  <span class="floating-shape" style="top:20%; left:15%;"></span>
+  <span class="floating-shape" style="top:40%; left:70%;"></span>
+  <span class="floating-shape" style="top:65%; left:30%;"></span>
+</div>
+<section class="container my-5 glass p-4">
+  <h2 class="section-title">Why Families Love This Picnic</h2>
+
+  <div class="highlight">
+    <i class="bi bi-star-fill"></i>
+    <p>Perfect balance of relaxation & excitement</p>
+  </div>
+
+  <div class="highlight">
+    <i class="bi bi-heart-fill"></i>
+    <p>Designed especially for families & kids</p>
+  </div>
+
+  <div class="highlight">
+    <i class="bi bi-emoji-smile"></i>
+    <p>Professional hosts & smooth management</p>
+  </div>
+
+  <div class="highlight">
+    <i class="bi bi-award-fill"></i>
+    <p>Memories, photos & prizes to take home</p>
+  </div>
+</section>
+ <!-- whats included section  -->
+  <section class="container my-5">
+  <h2 class="section-title">What’s Included</h2>
+  <p class="section-sub">Everything you need for a stress-free and joyful picnic experience.</p>
+
+  <div class="info-grid">
+    <div class="info-card glass">
+      <i class="bi bi-egg-fried"></i>
+      <h5>Meals & Refreshments</h5>
+      <p>Breakfast snacks, lunch & evening refreshments.</p>
+    </div>
+
+    <div class="info-card glass">
+      <i class="bi bi-controller"></i>
+      <h5>Games & Activities</h5>
+      <p>Indoor & outdoor games for kids & adults.</p>
+    </div>
+
+    <div class="info-card glass">
+      <i class="bi bi-camera"></i>
+      <h5>Photography</h5>
+      <p>Group photos & candid memory captures.</p>
+    </div>
+
+    <div class="info-card glass">
+      <i class="bi bi-shield-check"></i>
+      <h5>Safety & Care</h5>
+      <p>Supervised activities & family-friendly environment.</p>
+    </div>
+  </div>
+</section>
+
+  <!-- MAIN CONTENT -->
+ <div class="container my-5">
+  <h2 class="section-title">Full-Day Picnic Schedule</h2>
+  <p class="section-sub">A perfectly planned day from start to finish</p>
+
+
+     
+   
+  <div class="timeline-item">
+  <div class="timeline-box glass">
+    <div class="timeline-icon" aria-label="Departure Time">
+
+      <i class="bi bi-bus-front"></i>
+    </div>
+    <h5>8:00 AM – Departure</h5>
+    <p>Comfortable transport, music & refreshments as the journey begins.</p>
+  </div>
+</div>
+
+<div class="timeline-item">
+  <div class="timeline-box glass">
+    <div class="timeline-icon">
+      <i class="bi bi-cup-hot"></i>
+    </div>
+    <h5>9:00 AM – Arrival & Breakfast</h5>
+    <p>Light breakfast, tea, juice & relaxation on arrival.</p>
+  </div>
+</div>
+
+<div class="timeline-item">
+  <div class="timeline-box glass">
+    <div class="timeline-icon">
+      <i class="bi bi-controller"></i>
+    </div>
+    <h5>9:30 AM – Indoor Games</h5>
+    <p>Fun-filled games like puzzles, musical chairs & group challenges.</p>
+  </div>
+</div>
+
+<div class="timeline-item">
+  <div class="timeline-box glass">
+    <div class="timeline-icon">
+      <i class="bi bi-activity"></i>
+    </div>
+    <h5>11:00 AM – Outdoor Games</h5>
+    <p>Races, tug-of-war, obstacle courses & team competitions.</p>
+  </div>
+</div>
+
+<div class="timeline-item">
+  <div class="timeline-box glass">
+    <div class="timeline-icon">
+      <i class="bi bi-egg-fried"></i>
+    </div>
+    <h5>1:00 PM – Lunch Break</h5>
+    <p>Freshly served lunch followed by rest & free time.</p>
+  </div>
+</div>
+
+<div class="timeline-item">
+  <div class="timeline-box glass">
+    <div class="timeline-icon">
+      <i class="bi bi-people"></i>
+    </div>
+    <h5>2:00 PM – Family Bonding</h5>
+    <p>Treasure hunts, quizzes & fun family activities.</p>
+  </div>
+</div>
+
+<div class="timeline-item">
+  <div class="timeline-box glass">
+    <div class="timeline-icon">
+      <i class="bi bi-trophy"></i>
+    </div>
+    <h5>4:00 PM – Awards & Photos</h5>
+    <p>Winners announced, prizes & professional photo session.</p>
+  </div>
+</div>
+
+<div class="timeline-item">
+  <div class="timeline-box glass">
+    <div class="timeline-icon">
+      <i class="bi bi-house-heart"></i>
+    </div>
+    <h5>5:00 PM – Return Journey</h5>
+    <p>Departure with smiles, memories & happiness.</p>
+  </div>
+</div>
+  </div>
+<a href="booknow.html" class="floating-cta">
+  <i class="bi bi-calendar-check"></i> Book Picnic
+</a>
+
+  <!-- FOOTER -->
+    <footer class="premium-footer">
+    <div class="footer-grid">
+
+        <!-- BRAND + IMAGE + SOCIAL -->
+        <div class="footer-col">
+            <img src="logo.jpg" alt="Fun Zone Logo" class="footer-logo">
+
+            <h3>Fun Zone</h3>
+            <p>Luxury games & curated weekend trips crafted for families.</p>
+
+            <div class="social-icons">
+                <a href="https://www.facebook.com/" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                <a href="https://www.instagram.com/reels/" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                <a href="https://www.youtube.com/" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                <a href="https://x.com/" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="games.html">Games</a>
+            <a href="contact.html">Contact</a>
+            <a href="inhertity.html">Getaways</a>
+        </div>
+
+        <div class="footer-col">
+            <h3>Popular Games</h3>
+            <a href="ludodetail.html">Ludo</a>
+            <a href="badmintdetail.html">Badminton</a>
+            <a href="puzel.html">Puzzle</a>
+        </div>
+
+        <div class="footer-col">
+            <h3>Contact</h3>
+            <p>Email: info@funzone.pk</p>
+            <p>Phone: 0314-2442894</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © <span id="year"></span>  <h4 >Fun Zone 😎 </h4>
+    </div>
+</footer>
+  <!-- THEME TOGGLE JS (unchanged) -->
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+    const body = document.body;
+    const systemPrefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme) {
+      body.classList.toggle("light-theme", savedTheme === "light");
+    } else {
+      body.classList.toggle("light-theme", systemPrefersLight);
+    }
+    themeToggle.textContent = body.classList.contains("light-theme") ? "🌚" : "🌙";
+    themeToggle.addEventListener("click", () => {
+      const isLight = body.classList.toggle("light-theme");
+      localStorage.setItem("theme", isLight ? "light" : "dark");
+      themeToggle.textContent = isLight ? "🌚" : "🌙";
+    });
+  </script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Mobile nav toggle -->
+  <script>
+    const navToggle = document.getElementById("navToggle");
+    const mobileMenu = document.getElementById("mobileMenu");
+    navToggle.addEventListener("click", () => {
+      mobileMenu.classList.toggle("d-block");
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+
+</html>

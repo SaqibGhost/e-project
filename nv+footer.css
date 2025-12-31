@@ -1,0 +1,305 @@
+/* ---------------------------
+NAVBAR
+--------------------------- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 28px;
+    position: sticky;
+    top: 12px;
+    z-index: 40;
+    margin: 12px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    box-shadow: 0 8px 28px rgba(2, 2, 2, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(8px) saturate(1.05);
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 12px
+}
+
+.logo {
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.brand {
+    font-family: "Playfair Display", serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.6px;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.7);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-links a {
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-weight: 600;
+    color: var(--muted);
+    transition: var(--transition);
+}
+
+.nav-links a:hover {
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-2));
+    color: #0b0a0b;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    box-shadow: 0 10px 30px rgba(217, 179, 110, 0.12), 0 2px 6px rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.btn-ghost {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    color: var(--muted);
+    background: transparent;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-ghost:hover {
+    color: #fff;
+    transform: translateY(-3px)
+}
+
+/* Hamburger (mobile) */
+.nav-toggle {
+    display: none;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 1.1rem
+}
+
+.mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 72px 16px auto auto;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.7)
+}
+
+.mobile-menu a {
+    display: block;
+    padding: 10px 12px;
+    color: var(--muted);
+    border-radius: 8px
+}
+
+.mobile-menu a:hover {
+    color: #fff
+}
+
+/* ---------------------------
+PREMIUM FOOTER
+--------------------------- */
+.premium-footer {
+    margin-top: 40px;
+    background: linear-gradient(180deg, #0b0a0b, #1a1819);
+    border-top: 1px solid rgba(217, 179, 110, 0.15);
+    padding: 50px 0;
+    color: #d6d3ce;
+}
+
+.footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px;
+    display: grid;
+    gap: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.footer-col h3 {
+    color: var(--gold);
+    margin-bottom: 12px;
+    font-size: 1.2rem;
+}
+
+.footer-col a {
+    display: block;
+    color: var(--muted);
+    margin-bottom: 6px;
+    transition: var(--transition);
+}
+
+.footer-col a:hover {
+    color: var(--gold);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 12px;
+    margin-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+/* =========================
+   BOOK NOW BUTTON (PREMIUM)
+========================= */
+#bookBtn,
+#mobileBook {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.4px;
+  color: #0b0a0b;
+  background: linear-gradient(135deg, #d9b36e, #f0d78b);
+  border: none;
+  cursor: pointer;
+  overflow: hidden;
+  text-decoration: none;
+  transition: all 0.35s ease;
+  box-shadow:
+    0 12px 30px rgba(217, 179, 110, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* Shine Effect */
+#bookBtn::before,
+#mobileBook::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 120%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.6),
+    transparent
+  );
+  transition: 0.6s;
+}
+
+/* Hover Effect */
+#bookBtn:hover,
+#mobileBook:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow:
+    0 18px 45px rgba(217, 179, 110, 0.35),
+    0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+#bookBtn:hover::before,
+#mobileBook:hover::before {
+  left: 120%;
+}
+
+/* Click Effect */
+#bookBtn:active,
+#mobileBook:active {
+  transform: scale(0.96);
+}
+
+/* LIGHT THEME SUPPORT */
+body.light-theme #bookBtn,
+body.light-theme #mobileBook {
+  color: #2b1b00;
+  background: linear-gradient(135deg, #cfa23a, #f3d27a);
+  box-shadow: 0 10px 28px rgba(184, 134, 11, 0.35);
+}
+/* footer starts from here */
+/* Footer Logo */
+.footer-logo {
+    width: 70px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+}
+
+/* Social Icons */
+.social-icons {
+    display: flex;
+    gap: 14px;
+    margin-top: 14px;
+}
+
+.social-icons a {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    color: var(--gold);
+    font-size: 1.2rem;
+    transition: var(--transition);
+}
+
+/* Premium hover */
+.social-icons a:hover {
+    background: linear-gradient(135deg, var(--gold), var(--gold-soft));
+    color: #0b0a0b;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(217,179,110,0.4);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 16px 0;
+    margin-top: 40px;
+    font-size: 0.9rem;
+    color: #b6c2cc;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Brand text */
+.footer-bottom h4 {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+
+    color: #64646375;
+    cursor: pointer;
+
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* Hover effect */
+.footer-bottom h4:hover {
+    color: #ffb703;        /* color change */
+    transform: translateY(-2px); /* subtle lift */
+}
